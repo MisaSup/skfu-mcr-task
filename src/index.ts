@@ -1,9 +1,9 @@
 import "../public/styles.css";
-import App from "./App.js";
+import App from "./App";
 
-const setupIpViewer = (root) => {
-  const button = root.querySelector("[data-ip-show]");
-  const result = root.querySelector("[data-ip-result]");
+const setupIpViewer = (root: HTMLElement): void => {
+  const button = root.querySelector<HTMLButtonElement>("[data-ip-show]");
+  const result = root.querySelector<HTMLDivElement>("[data-ip-result]");
 
   if (!button || !result) {
     return;
@@ -15,8 +15,8 @@ const setupIpViewer = (root) => {
   });
 };
 
-const render = () => {
-  const appRoot = document.querySelector("#app");
+const render = (): void => {
+  const appRoot = document.querySelector<HTMLElement>("#app");
 
   if (!appRoot) {
     return;
