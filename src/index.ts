@@ -1,5 +1,7 @@
 import "../public/styles.css";
 import App from "./App";
+import { getIpApi } from "./entities/ip/api/getIpApi";
+import Spinner from "./shared/ui/Spinner/Spinner";
 
 const setupIpViewer = (root: HTMLElement): void => {
   const button = root.querySelector<HTMLButtonElement>("[data-ip-show]");
@@ -9,9 +11,20 @@ const setupIpViewer = (root: HTMLElement): void => {
     return;
   }
 
-  button.addEventListener("click", () => {
-    result.classList.add("ip-viewer__result_error");
-    result.textContent = "Ошибка: API ещё не подключён";
+  button.addEventListener("click", async () => {
+    button.disabled = true;
+    result.classList.remove("ip-viewer__result_error");
+    result.innerHTML = Spinner();
+
+    try {
+      const ip = await getIpApi();
+      result.textContent = ip;
+    } catch {
+      result.classList.add("ip-viewer__result_error");
+      result.textContent = "Не удалось получить IP. Проверьте подключение к интернету и попробуйте ещё раз";
+    } finally {
+      button.disabled = false;
+    }
   });
 };
 
