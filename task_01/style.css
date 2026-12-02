@@ -1,0 +1,44 @@
+* {
+    box-sizing: border-box;
+}
+
+html{
+    background: #1a1a1a;
+}
+
+body{
+    margin: 0 auto;
+    max-width: 430px;
+    min-height: 932px;
+    background-image: url(main_background.jpg);
+    background-size: cover;
+}
+
+a{
+    color: rgb(249, 249, 249);
+}
+
+p{
+   color: rgb(16, 238, 16); 
+}
+
+.cities{
+    color: rgb(16, 238, 16);
+}
+
+.hobbies{
+    color: rgb(249, 249, 249);
+}
+
+h1{
+    color: rgb(16, 238, 16);
+}
+
+h2{
+    color: rgb(16, 238, 16);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+input{
+    width: 170px;
+}
