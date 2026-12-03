@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "stickersmash",
+    "name": "StickerSmash",
     "slug": "stickersmash",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -28,16 +28,22 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#25292e",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76
         }
       ],
-      "expo-image"
+      "expo-image",
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "splash": {
+      "image": "./assets/images/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#25292e"
     }
   }
 }
