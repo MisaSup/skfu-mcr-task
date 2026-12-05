@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета на курсы</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <h1>Запись на IT-курсы</h1>
+        <p>Заполните форму, и мы свяжемся с вами!</p>
+        
+        <form action="#">
+            <div class="form-group">
+                <label for="name">Ваше имя:</label>
+                <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+            </div>
+
+            <div class="form-group">
+                <label for="course">Выберите курс:</label>
+                <select id="course" name="course">
+                    <option value="frontend">Frontend-разработка</option>
+                    <option value="backend">Backend-разработка</option>
+                    <option value="python">Python для начинающих</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Комментарий (необязательно):</label>
+                <textarea id="message" name="message" rows="3"></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">Отправить заявку</button>
+        </form>
+    </div>
+</body>
+</html>
