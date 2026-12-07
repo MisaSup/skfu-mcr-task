@@ -3,3 +3,7 @@ opencode*
 node_modules
 dist
 .expo
+.vscode
+.idea
+.DS_Store
+
