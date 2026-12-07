@@ -3,3 +3,5 @@ opencode*
 node_modules
 dist
 .expo
+.vscode
+StickerSmash
