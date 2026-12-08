@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заполнить форму для ???</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="anonymous-svgrepo-com.svg" type="img/svg">
+</head>
+<head>
+        <nav>
+        <a href="index.html">Главная</a>
+        <a href="form.html">Стать анонимусом</a>
+        <a href="profile.html">Профиль анонимуса</a>
+    </nav>
+</head>
+<body>
+    <h1>Заполните форму</h1>
+    <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+    <input type="text" id="email" name="email" placeholder="Почту введи свою" required>
+    <input type="number" id="chislo" name="chislo" placeholder="Ваше любимое число">
+    <input type="date" id="birthday" name="birthday", placeholder="Дата рождения">
+    <select name="user_choice" id="user_choice">
+        <option value="">Выберите</option>
+        <option value="cats">Котики</option>
+        <option value="dogs">Собачки</option>
+    </select>
+    <p>Где вы живёте?</p>
+    <div class="cities">
+<input type="radio" name="city" value="moscow"> Москва
+<input type="radio" name="city" value="spb"> Санкт-Петербург
+<input type="radio" name="city" value="Stavropol"> Ставрополь
+</div>
+<div class="hobbies">
+    <p class="hobbies">Что вы любите?</p>
+    <input type="checkbox" name="hobby" value="books"> Книги <br>
+    <input type="checkbox" name="hobby" value="games"> Игры <br>
+    <input type="checkbox" name="hobby" value="music"> Музыка
+</div>
+<textarea name="about_user" id="about_user">Ну давай, рассказывай</textarea>
+<input type="submit">
+<input type="reset">
+</body>
+</html>
