@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { savePhoto } from "../../components/savePhoto";
 import Sheet from "../../components/Sheet";
 import Sticker from "../../components/Sticker";
 import { Image } from "expo-image";
@@ -8,6 +10,16 @@ import Action from "../../components/Action";
 import Choice from "../../components/Choice";
 const background = require("../../assets/images/background-image.png");
 export default function Editor() {
+  const photo = useRef<View>(null);
+  async function save() {
+    if (!photo.current) return;
+    try {
+      await savePhoto(photo.current);
+      alert("Фото сохранено");
+    } catch {
+      alert("Не удалось сохранить фото. Проверьте доступ к медиатеке.");
+    }
+  }
   const [open, setOpen] = useState(false);
   const [sticker, setSticker] = useState<number>();
   const [uri, setUri] = useState<string>();
@@ -29,7 +41,7 @@ export default function Editor() {
   }
   return (
     <View style={styles.page}>
-      <View style={styles.photo}>
+      <View ref={photo} collapsable={false} style={styles.photo}>
         <Image
           source={uri ?? background}
           style={StyleSheet.absoluteFill}
@@ -49,6 +61,7 @@ export default function Editor() {
             }}
           />
           <Action label="Наклейка" onPress={() => setOpen(true)} />
+          <Action label="Сохранить" onPress={save} />
         </View>
       ) : (
         <>
