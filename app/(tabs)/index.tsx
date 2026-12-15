@@ -1,27 +1,31 @@
-import { Image } from "expo-image";
-import { View, StyleSheet, Alert } from "react-native";
-import Action from "../../components/Action";
-import Choice from "../../components/Choice";
-const background = require("../../assets/images/background-image.png");
-export default function Editor() {
-  return (
-    <View style={styles.page}>
-      <View style={styles.photo}>
-        <Image
-          source={background}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-        />
-      </View>
-      <Choice label="Выбрать фото" onPress={() => Alert.alert("Выбор фото")} />
-      <Action
-        label="Использовать это фото"
-        onPress={() => Alert.alert("Фото выбрано")}
-      />
-    </View>
-  );
+import {Image} from 'expo-image'
+import {View,StyleSheet,Alert} from 'react-native'
+import {useState} from 'react'
+import * as ImagePicker from 'expo-image-picker'
+import Action from '../../components/Action'
+import Choice from '../../components/Choice'
+const background=require('../../assets/images/background-image.png')
+export default function Editor(){
+ const [uri,setUri]=useState<string>()
+ const [editing,setEditing]=useState(false)
+ async function choose(){
+ try{
+ const result=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],allowsEditing:true,quality:1})
+ if(!result.canceled){setUri(result.assets[0].uri);setEditing(true)}
+ }catch{Alert.alert('Не удалось открыть фото')}
+ }
+ return <View style={styles.page}>
+ <View style={styles.photo}><Image source={uri??background} style={StyleSheet.absoluteFill} contentFit="cover"/></View>
+ {editing?<View style={styles.tools}>
+ <Action label="Сброс" onPress={()=>{setUri(undefined);setEditing(false)}}/>
+ </View>:<>
+ <Choice label="Выбрать фото" onPress={choose}/>
+ <Action label="Использовать это фото" onPress={()=>setEditing(true)}/>
+ </>}
+ </View>
 }
 const styles = StyleSheet.create({
+ tools:{flexDirection:"row",justifyContent:"center",flexWrap:"wrap",gap:8},
   page: {
     flex: 1,
     alignItems: "center",
