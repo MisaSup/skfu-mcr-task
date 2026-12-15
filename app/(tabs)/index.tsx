@@ -3,21 +3,23 @@ import { savePhoto } from "../../components/savePhoto";
 import Sheet from "../../components/Sheet";
 import Sticker from "../../components/Sticker";
 import { Image } from "expo-image";
-import { View, StyleSheet, Alert } from "react-native";
+import { View, StyleSheet, Text } from "react-native";
 import { useState } from "react";
 import * as ImagePicker from "expo-image-picker";
 import Action from "../../components/Action";
 import Choice from "../../components/Choice";
 const background = require("../../assets/images/background-image.png");
 export default function Editor() {
+  const [message, setMessage] = useState("");
   const photo = useRef<View>(null);
   async function save() {
     if (!photo.current) return;
+    setMessage("Сохранение…");
     try {
       await savePhoto(photo.current);
-      alert("Фото сохранено");
+      setMessage("Фото сохранено");
     } catch {
-      alert("Не удалось сохранить фото. Проверьте доступ к медиатеке.");
+      setMessage("Не удалось сохранить фото. Проверьте доступ к медиатеке.");
     }
   }
   const [open, setOpen] = useState(false);
@@ -25,6 +27,7 @@ export default function Editor() {
   const [uri, setUri] = useState<string>();
   const [editing, setEditing] = useState(false);
   async function choose() {
+    setMessage("");
     try {
       const result = await ImagePicker.launchImageLibraryAsync({
         mediaTypes: ["images"],
@@ -36,7 +39,7 @@ export default function Editor() {
         setEditing(true);
       }
     } catch {
-      Alert.alert("Не удалось открыть фото");
+      setMessage("Не удалось открыть фото");
     }
   }
   return (
@@ -50,11 +53,17 @@ export default function Editor() {
         {sticker != null && <Sticker key={String(sticker)} source={sticker} />}
       </View>
       {open && <Sheet close={() => setOpen(false)} select={setSticker} />}
+      {message && (
+        <Text accessibilityLiveRegion="polite" style={{ color: "white" }}>
+          {message}
+        </Text>
+      )}
       {editing ? (
         <View style={styles.tools}>
           <Action
             label="Сброс"
             onPress={() => {
+              setMessage("");
               setSticker(undefined);
               setUri(undefined);
               setEditing(false);
