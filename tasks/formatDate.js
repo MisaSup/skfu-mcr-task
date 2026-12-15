@@ -21,5 +21,13 @@
 */
 
 export const formatDate = (date, formatString) => {
-
+    const pad = value => String(value).padStart(2, '0')
+    const parts = {
+        YYYY: String(date.getFullYear()).padStart(4, '0'),
+        MM: pad(date.getMonth() + 1),
+        DD: pad(date.getDate()),
+        HH: pad(date.getHours()),
+        mm: pad(date.getMinutes())
+    }
+    return formatString.replace(/YYYY|MM|DD|HH|mm/g, token => parts[token])
 }
