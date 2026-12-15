@@ -1,0 +1,8 @@
+export default function Header() {
+  return `<header class="site-header">
+      <a class="brand" href="index.html" aria-label="Pit Lane — на главную">
+        <img class="brand__logo" src="assets/logo.svg" alt="Логотип Pit Lane F1 Fan Club">
+      </a>
+      <span class="header__badge">F1 Fan Club</span>
+    </header>`;
+}
