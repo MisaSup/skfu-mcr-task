@@ -4,7 +4,25 @@
     "slug": "stickersmash",
     "scheme": "stickersmash",
     "plugins": [
-      "expo-router"
-    ]
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#25292e",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 80
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "Разрешить сохранение снимков в галерею?"
+        }
+      ]
+    ],
+    "icon": "./assets/images/icon.png",
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    }
   }
 }
