@@ -1,7 +1,8 @@
-const IpViewer = () => {
+import type { Component } from "../../shared/lib/components/types";
+const IpViewer: Component = () => {
   return `
     <section class="ip-viewer">
-      <div class="ip-viewer__result" data-ip-result>
+      <div class="ip-viewer__result" data-ip-result aria-live="polite">
         IP ещё не загружен
       </div>
       <button class="ip-viewer__button" type="button" data-ip-show>
