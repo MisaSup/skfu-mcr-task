@@ -1,6 +1,7 @@
+import { save } from "../../lib/save";
 import Sticker from "../../components/Sticker";
 import EmojiPicker from "../../components/EmojiPicker";
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { Image } from 'expo-image';
 import * as Picker from 'expo-image-picker';
 import { Button, Text, StyleSheet, View } from 'react-native';
@@ -9,6 +10,16 @@ import Actions from '../../components/Actions';
 const sample = require('../../assets/images/background-image.png');
 
 export default function Home() {
+  const preview = useRef<View>(null);
+
+  async function download() {
+    if (!preview.current) return;
+    try {
+      await save(preview.current);
+    } catch {
+      alert("Не удалось сохранить фото");
+    }
+  }
   const [open, setOpen] = useState(false);
   const [icon, setIcon] = useState<number>();
   const [photo, setPhoto] = useState<string>();
@@ -34,7 +45,7 @@ export default function Home() {
 
   return (
     <View style={styles.page}>
-      <View style={styles.photo}>
+      <View ref={preview} collapsable={false} style={styles.photo}>
         <Image source={photo ?? sample} style={StyleSheet.absoluteFill} contentFit="cover" />
         {icon != null && <Sticker icon={icon} />}
       </View>
@@ -44,6 +55,7 @@ export default function Home() {
         <View style={styles.row}>
           <Button title="Сброс" onPress={reset} />
           <Button title="Наклейки" onPress={() => setOpen(true)} />
+          <Button title="Сохранить" onPress={download} />
         </View>
       ) : <Actions choose={choose} accept={() => setEditing(true)} />}
     </View>
