@@ -1,31 +1,74 @@
-import {Image} from 'expo-image'
-import {View,StyleSheet,Alert} from 'react-native'
-import {useState} from 'react'
-import * as ImagePicker from 'expo-image-picker'
-import Action from '../../components/Action'
-import Choice from '../../components/Choice'
-const background=require('../../assets/images/background-image.png')
-export default function Editor(){
- const [uri,setUri]=useState<string>()
- const [editing,setEditing]=useState(false)
- async function choose(){
- try{
- const result=await ImagePicker.launchImageLibraryAsync({mediaTypes:['images'],allowsEditing:true,quality:1})
- if(!result.canceled){setUri(result.assets[0].uri);setEditing(true)}
- }catch{Alert.alert('Не удалось открыть фото')}
- }
- return <View style={styles.page}>
- <View style={styles.photo}><Image source={uri??background} style={StyleSheet.absoluteFill} contentFit="cover"/></View>
- {editing?<View style={styles.tools}>
- <Action label="Сброс" onPress={()=>{setUri(undefined);setEditing(false)}}/>
- </View>:<>
- <Choice label="Выбрать фото" onPress={choose}/>
- <Action label="Использовать это фото" onPress={()=>setEditing(true)}/>
- </>}
- </View>
+import Sheet from "../../components/Sheet";
+import Sticker from "../../components/Sticker";
+import { Image } from "expo-image";
+import { View, StyleSheet, Alert } from "react-native";
+import { useState } from "react";
+import * as ImagePicker from "expo-image-picker";
+import Action from "../../components/Action";
+import Choice from "../../components/Choice";
+const background = require("../../assets/images/background-image.png");
+export default function Editor() {
+  const [open, setOpen] = useState(false);
+  const [sticker, setSticker] = useState<number>();
+  const [uri, setUri] = useState<string>();
+  const [editing, setEditing] = useState(false);
+  async function choose() {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        quality: 1,
+      });
+      if (!result.canceled) {
+        setUri(result.assets[0].uri);
+        setEditing(true);
+      }
+    } catch {
+      Alert.alert("Не удалось открыть фото");
+    }
+  }
+  return (
+    <View style={styles.page}>
+      <View style={styles.photo}>
+        <Image
+          source={uri ?? background}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+        />
+        {sticker != null && <Sticker key={String(sticker)} source={sticker} />}
+      </View>
+      {open && <Sheet close={() => setOpen(false)} select={setSticker} />}
+      {editing ? (
+        <View style={styles.tools}>
+          <Action
+            label="Сброс"
+            onPress={() => {
+              setSticker(undefined);
+              setUri(undefined);
+              setEditing(false);
+            }}
+          />
+          <Action label="Наклейка" onPress={() => setOpen(true)} />
+        </View>
+      ) : (
+        <>
+          <Choice label="Выбрать фото" onPress={choose} />
+          <Action
+            label="Использовать это фото"
+            onPress={() => setEditing(true)}
+          />
+        </>
+      )}
+    </View>
+  );
 }
 const styles = StyleSheet.create({
- tools:{flexDirection:"row",justifyContent:"center",flexWrap:"wrap",gap:8},
+  tools: {
+    flexDirection: "row",
+    justifyContent: "center",
+    flexWrap: "wrap",
+    gap: 8,
+  },
   page: {
     flex: 1,
     alignItems: "center",
