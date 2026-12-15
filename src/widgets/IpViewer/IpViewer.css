@@ -36,3 +36,6 @@
 .ip-viewer__button:active {
   transform: scale(0.98);
 }
+
+.ip-viewer__result { overflow-wrap: anywhere; }
+.ip-viewer__button:disabled { opacity: .65; cursor: wait; }
