@@ -17,22 +17,20 @@ Exercise:
     all the TS errors.
 
 */
-
-interface User {
+export interface User {
     name: string;
     age: number;
     occupation: string;
 }
 
-interface Admin {
+export interface Admin {
     name: string;
     age: number;
     role: string;
 }
+export type Person = User | Admin;
 
-export type Person = unknown;
-
-export const persons: User[] /* <- Person[] */ = [
+export const persons: Person[] /* <- Person[] */ = [
     {
         name: 'Max Mustermann',
         age: 25,
@@ -55,8 +53,8 @@ export const persons: User[] /* <- Person[] */ = [
     }
 ];
 
-export function logPerson(user: User) {
-    console.log(` - ${user.name}, ${user.age}`);
+export function logPerson(person: Person) {
+    console.log(` - ${person.name}, ${person.age}`);
 }
 
 persons.forEach(logPerson);
