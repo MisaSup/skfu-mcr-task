@@ -4,20 +4,16 @@ import MainContent from "../../widgets/MainContent/MainContent.js";
 import Footer from "../../widgets/Footer/Footer.js";
 import ProfileSection from "./ProfileSection/ProfileSection.js";
 import TeamsSection from "./TeamsSection/TeamsSection.js";
-import type { Component } from "../../shared/lib/components/types.js";
-
-const HomePage: Component = () => {
-    return `
-        ${Header({})}
-        ${Navigation({})}
-        ${MainContent({
-            children: [
-                ProfileSection,
-                TeamsSection,
-            ]
-        })}
-        ${Footer({})}
-    `;
-};
-
-export default HomePage;
+export default function HomePage() {
+  return (
+    <>
+      <Header />
+      <Navigation />
+      <MainContent>
+        <ProfileSection />
+        <TeamsSection />
+      </MainContent>
+      <Footer />
+    </>
+  );
+}
