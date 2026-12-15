@@ -1,8 +1,9 @@
+import Sticker from "../../components/Sticker";
 import EmojiPicker from "../../components/EmojiPicker";
 import { useState } from 'react';
 import { Image } from 'expo-image';
 import * as Picker from 'expo-image-picker';
-import { Button, StyleSheet, View } from 'react-native';
+import { Button, Text, StyleSheet, View } from 'react-native';
 import Actions from '../../components/Actions';
 
 const sample = require('../../assets/images/background-image.png');
@@ -35,9 +36,10 @@ export default function Home() {
     <View style={styles.page}>
       <View style={styles.photo}>
         <Image source={photo ?? sample} style={StyleSheet.absoluteFill} contentFit="cover" />
-        {icon != null && <Image source={icon} style={{ width: 80, height: 80 }} />}
+        {icon != null && <Sticker icon={icon} />}
       </View>
       {open && <EmojiPicker close={() => setOpen(false)} select={value => { setIcon(value); setOpen(false); }} />}
+      {icon != null && <Text style={{color:"white"}}>Перетащи наклейку или коснись дважды</Text>}
       {editing ? (
         <View style={styles.row}>
           <Button title="Сброс" onPress={reset} />
