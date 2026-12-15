@@ -8,7 +8,7 @@
 */
 
 export const factorial = (n) => {
-
+    return n <= 1 ? 1 : n * factorial(n - 1)
 }
 
 /*
@@ -22,7 +22,9 @@ export const factorial = (n) => {
 */
 
 export const fibonacci = (index) => {
-
+    if (index < 0) return -1
+    if (index < 2) return index
+    return fibonacci(index - 1) + fibonacci(index - 2)
 }
 
 /*
@@ -33,7 +35,7 @@ export const fibonacci = (index) => {
 */
 
 export const isFalsy = (value) => {
-    
+    return !value
 }
 
 /*
@@ -46,7 +48,7 @@ export const isFalsy = (value) => {
 */
 
 export const palindrome = (str) => {
-
+    return [...str].reverse().join('') === str
 }
 
 /*
@@ -65,7 +67,11 @@ export const palindrome = (str) => {
 */
 
 export const keepRepeated = (str) => {
-
+    const counts = new Map()
+    for (const char of str.toLowerCase()) {
+        counts.set(char, (counts.get(char) ?? 0) + 1)
+    }
+    return [...str].filter(char => counts.get(char.toLowerCase()) > 1).join('')
 }
 
 /*
@@ -84,6 +90,13 @@ export const keepRepeated = (str) => {
 */
 
 export const uniqueChars = (str) => {
-
+    const seen = new Set()
+    let result = ''
+    for (const char of str) {
+        const key = char.toLowerCase()
+        if (!seen.has(key)) result += char
+        seen.add(key)
+    }
+    return result
 }
 
