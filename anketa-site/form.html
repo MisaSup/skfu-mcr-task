@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <img src="img/logo.png" alt="Логотип" class="logo">
+            <span class="site-name">Анкета</span>
+        </header>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="form.html">Анкета</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+
+        <main class="main">
+            <h1>Анкета участника</h1>
+            <form id="anketa-form">
+                <label>Имя
+                    <input type="text" name="name" id="name" required>
+                </label>
+
+                <label>Email
+                    <input type="email" name="email" id="email" required>
+                </label>
+
+                <label>Пароль
+                    <input type="password" name="password" id="password" required>
+                </label>
+
+                <label>Сколько книг прочитали за лето?
+                    <input type="number" name="books" id="books" min="0">
+                </label>
+
+                <label>Дата рождения
+                    <input type="date" name="birthday" id="birthday">
+                </label>
+
+                <label>Любимый жанр
+                    <select name="genre" id="genre">
+                        <option value="fantasy">Фэнтези</option>
+                        <option value="detective">Детектив</option>
+                        <option value="sci-fi">Фантастика</option>
+                    </select>
+                </label>
+
+                <fieldset>
+                    <legend>Формат участия</legend>
+                    <label class="inline">
+                        <input type="radio" name="format" value="online" id="format-online" checked> Онлайн
+                    </label>
+                    <label class="inline">
+                        <input type="radio" name="format" value="offline" id="format-offline"> Офлайн
+                    </label>
+                </fieldset>
+
+                <label class="inline">
+                    <input type="checkbox" name="agree" id="agree" required>
+                    Согласен на обработку данных
+                </label>
+
+                <label>Немного о себе
+                    <textarea name="about" id="about" rows="4"></textarea>
+                </label>
+
+                <div class="form-actions">
+                    <button type="submit">Отправить</button>
+                    <button type="reset">Сбросить</button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="footer">
+            <img src="img/logo.png" alt="Логотип" class="logo-small">
+            <p>Контакты: birukovnikita987@yandex.ru</p>
+            <nav class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="form.html">Анкета</a>
+                <a href="profile.html">Профиль</a>
+            </nav>    
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('anketa-form');
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault(); // не перезагружаем страницу
+
+            const data = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                books: document.getElementById('books').value,
+                birthday: document.getElementById('birthday').value,
+                genre: document.getElementById('genre').value,
+                format: document.querySelector('input[name="format"]:checked').value,
+                agree: document.getElementById('agree').checked,
+                about: document.getElementById('about').value
+            };
+
+            localStorage.setItem('anketaData', JSON.stringify(data));
+
+            window.location.href = 'profile.html';
+        });
+    </script>
+</body>
+</html>

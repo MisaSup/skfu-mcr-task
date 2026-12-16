@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <img src="img/logo.png" alt="Логотип" class="logo">
+            <span class="site-name">Анкета</span>
+        </header>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="form.html">Анкета</a>
+            <a href="profile.html">Профиль</a>
+        </nav>
+
+        <main class="main">
+            <h1>Мой профиль</h1>
+            <div class="avatar">
+                <img src="img/logo.png" alt="Аватар" class="avatar-img">
+            </div>
+
+            <section class="profile-info" id="profile-info">
+                <p><strong>Имя:</strong> <span id="p-name">—</span></p>
+                <p><strong>Email:</strong> <span id="p-email">—</span></p>
+                <p><strong>Книг за лето:</strong> <span id="p-books">—</span></p>
+                <p><strong>Дата рождения:</strong> <span id="p-birthday">—</span></p>
+                <p><strong>Любимый жанр:</strong> <span id="p-genre">—</span></p>
+                <p><strong>Формат:</strong> <span id="p-format">—</span></p>
+                <p><strong>О себе:</strong> <span id="p-about">—</span></p>
+            </section>
+
+            <section class="password-change">
+                <h2>Сменить пароль</h2>
+                <form id="password-form">
+                    <label>Текущий пароль
+                        <input type="password" id="old-password">
+                    </label>
+                    <label>Новый пароль
+                        <input type="password" id="new-password">
+                    </label>
+                    <label>Повторите новый пароль
+                        <input type="password" id="confirm-password">
+                    </label>
+                    <button type="submit">Сохранить</button>
+                </form>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <img src="img/logo.png" alt="Логотип" class="logo-small">
+            <p>Контакты: birukovnikita987@yandex.ru</p>
+            <nav class="footer-nav">
+                <a href="index.html">Главная</a>
+                <a href="form.html">Анкета</a>
+                <a href="profile.html">Профиль</a>
+            </nav>
+        </footer>
+    </div>
+
+    <script>
+        const data = JSON.parse(localStorage.getItem('anketaData'));
+
+        if (data) {
+            document.getElementById('p-name').textContent = data.name || '—';
+            document.getElementById('p-email').textContent = data.email || '—';
+            document.getElementById('p-books').textContent = data.books || '—';
+            document.getElementById('p-birthday').textContent = data.birthday || '—';
+            document.getElementById('p-genre').textContent = data.genre || '—';
+            document.getElementById('p-format').textContent = data.format === 'online' ? 'Онлайн' : 'Офлайн';
+            document.getElementById('p-about').textContent = data.about || '—';
+        } else {
+            document.getElementById('profile-info').innerHTML =
+            '<p>Данные анкеты не найдены. Заполните <a href="form.html">анкету</a>.</p>';
+        }
+</script>
+</body>
+</html>
