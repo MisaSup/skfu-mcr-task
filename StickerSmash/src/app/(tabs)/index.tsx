@@ -4,11 +4,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import Button from '@/components/button';
 import ImageViewer from '@/components/image-viewer';
+import EmojiPicker from '@/components/emoji-picker';
 
 const PlaceholderImage = require('@/assets/images/background-image.png');
 
 export default function Index() {
   const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
+  const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
   const insets = useSafeAreaInsets();
 
   const pickImageAsync = async () => {
@@ -32,8 +34,11 @@ export default function Index() {
       </View>
       <View style={styles.footerContainer}>
         <Button theme="primary" label="Choose a photo" onPress={pickImageAsync} />
-        <Button label="Use this photo" onPress={() => alert('Use this photo!')} />
+        <Button label="Use this photo" onPress={() => setIsModalVisible(true)} />
       </View>
+      <EmojiPicker isVisible={isModalVisible} onClose={() => setIsModalVisible(false)}>
+        <View />
+      </EmojiPicker>
     </View>
   );
 }
