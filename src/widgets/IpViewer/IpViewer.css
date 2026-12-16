@@ -1,0 +1,36 @@
+.ip-viewer {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 32px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.ip-viewer h1 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.ip-viewer-button {
+  padding: 12px 24px;
+  font-size: 16px;
+  background-color: #3366ff;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.ip-viewer-button:hover {
+  background-color: #274fcc;
+}
+
+.ip-viewer-error {
+  color: #cc3333;
+  margin-top: 16px;
+}
+
+.ip-viewer-result {
+  font-size: 18px;
+  margin-top: 16px;
+}
