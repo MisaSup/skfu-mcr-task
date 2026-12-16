@@ -1,0 +1,4 @@
+.ip-viewer { display: flex; flex-direction: column; gap: 15px; }
+#ip-result.loading { color: #888; }
+#ip-result.success { color: #16a34a; font-weight: bold; }
+#ip-result.error { color: #dc2626; }
