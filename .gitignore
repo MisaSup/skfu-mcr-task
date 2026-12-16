@@ -1,4 +1,6 @@
 node_modules
 dist
+taskCAT-01-demo/dist
 .kilo
 opencode*
+
