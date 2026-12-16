@@ -1,4 +1,4 @@
-import { StyleSheet, Pressable, View } from 'react-native';
+import { StyleSheet, Pressable } from 'react-native';
 import { Image, type ImageSource } from 'expo-image';
 
 type Props = {
@@ -9,7 +9,10 @@ type Props = {
 
 export default function EmojiSticker({ imageSize, stickerSource, onPress }: Props) {
   return (
-    <Pressable onPress={onPress} style={[styles.sticker, { width: imageSize, height: imageSize }]}>
+    <Pressable
+      onPress={onPress}
+      style={[styles.sticker, { width: imageSize, height: imageSize }]}
+    >
       <Image source={stickerSource} style={styles.image} />
     </Pressable>
   );
@@ -17,8 +20,10 @@ export default function EmojiSticker({ imageSize, stickerSource, onPress }: Prop
 
 const styles = StyleSheet.create({
   sticker: {
-    alignItems: 'center',
-    justifyContent: 'center',
+    position: 'absolute',
+    top: '35%',
+    alignSelf: 'center',
+    zIndex: 1,
   },
   image: {
     width: '100%',
