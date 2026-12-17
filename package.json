@@ -1,0 +1,26 @@
+{
+  "name": "cat-01",
+  "version": "1.0.0",
+  "description": "Учебный репозиторий с заданиями. Здесь описано, как сделать форк, настроить окружение и получать обновления заданий от преподавателя.",
+  "homepage": "https://github.com/E3011/skfu-mcr-task#readme",
+  "bugs": {
+    "url": "https://github.com/E3011/skfu-mcr-task/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/E3011/skfu-mcr-task.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && node build.mjs",
+    "dev": "node build.mjs --watch --serve"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
