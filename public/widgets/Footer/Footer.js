@@ -1,4 +1,3 @@
-
 const Footer = () => {
     return `
     <footer class="site-footer">
@@ -16,7 +15,6 @@ const Footer = () => {
       </div>
       <p class="site-footer__copy">&copy; 2026 Pit Lane F1 Fan Club</p>
     </footer>
-    `
-}
-
+    `;
+};
 export default Footer;

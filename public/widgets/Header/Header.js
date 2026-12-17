@@ -6,7 +6,6 @@ const Header = () => {
       </a>
       <span class="header__badge">F1 Fan Club</span>
     </header>
-    `
-}
-
-export default Header
+    `;
+};
+export default Header;

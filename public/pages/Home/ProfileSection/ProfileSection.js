@@ -1,4 +1,3 @@
-
 const ProfileSection = () => {
     return `
           <section class="hero" aria-labelledby="hero-title">
@@ -11,7 +10,6 @@ const ProfileSection = () => {
           </div>
         </div>
       </section>
-    `
-}
-
+    `;
+};
 export default ProfileSection;
