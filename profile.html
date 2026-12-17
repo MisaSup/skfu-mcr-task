@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профиль - Книжный клуб "Читалочка"</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/150x50?text=Читалочка" alt="Логотип">
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="profile.html" class="nav-link active">Профиль</a>
+                <a href="form.html" class="nav-link">Анкета</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1 class="page-title">Ваш профиль</h1>
+
+            <div class="profile-container">
+                <div class="profile-info">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <img src="https://via.placeholder.com/100x100?text=Пользователь" alt="Аватар">
+                        </div>
+                        <div class="profile-header-info">
+                            <h2 class="profile-name">Имя Пользователя</h2>
+                            <p class="profile-nickname">@nickname</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Email:</span>
+                            <span class="detail-value">user@example.com</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Возраст:</span>
+                            <span class="detail-value">25 лет</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Прочитано книг за лето:</span>
+                            <span class="detail-value">12</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Любимый жанр:</span>
+                            <span class="detail-value">Фэнтези</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Частота чтения:</span>
+                            <span class="detail-value">Ежедневно</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">О себе:</span>
+                            <span class="detail-value">Люблю читать и обсуждать книги</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="password-section">
+                <h2 class="section-title">Изменение пароля</h2>
+                <form class="form" action="#" method="POST">
+                    <div class="form-group">
+                        <label for="currentPassword">Текущий пароль</label>
+                        <input type="password" id="currentPassword" name="currentPassword" placeholder="Введите текущий пароль">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newPassword">Новый пароль</label>
+                        <input type="password" id="newPassword" name="newPassword" placeholder="Введите новый пароль" minlength="8">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmNewPassword">Подтверждение нового пароля</label>
+                        <input type="password" id="confirmNewPassword" name="confirmNewPassword" placeholder="Повторите новый пароль" minlength="8">
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="profile-actions">
+                <a href="form.html" class="btn btn-secondary">Редактировать анкету</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="https://via.placeholder.com/100x30?text=Читалочка" alt="Логотип">
+                </div>
+                <nav class="footer-nav">
+                    <a href="index.html">Главная</a>
+                    <a href="profile.html">Профиль</a>
+                    <a href="form.html">Анкета</a>
+                </nav>
+                <div class="footer-contact">
+                    <p>📧 email@читалочка.ru</p>
+                    <p>📱 +7 (999) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Книжный клуб "Читалочка". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
