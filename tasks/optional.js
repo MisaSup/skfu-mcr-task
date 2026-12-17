@@ -1,4 +1,3 @@
-
 /*
     task-optional-00
     Напишите рекурсивную функцию, которая возвращает факториал числа
@@ -8,8 +7,9 @@
 */
 
 export const factorial = (n) => {
-
-}
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
+};
 
 /*
     task-optional-01
@@ -22,8 +22,11 @@ export const factorial = (n) => {
 */
 
 export const fibonacci = (index) => {
-
-}
+    if (index < 0) return -1;
+    if (index === 0) return 0;
+    if (index === 1) return 1;
+    return fibonacci(index - 1) + fibonacci(index - 2);
+};
 
 /*
     task-optional-02
@@ -33,8 +36,8 @@ export const fibonacci = (index) => {
 */
 
 export const isFalsy = (value) => {
-    
-}
+    return !value;
+};
 
 /*
     task-optional-03
@@ -46,8 +49,9 @@ export const isFalsy = (value) => {
 */
 
 export const palindrome = (str) => {
-
-}
+    const reversed = str.split("").reverse().join("");
+    return str === reversed;
+};
 
 /*
     task-optional-04
@@ -65,8 +69,12 @@ export const palindrome = (str) => {
 */
 
 export const keepRepeated = (str) => {
-
-}
+    const counts = new Map();
+    for (const ch of str.toLowerCase()) {
+        counts.set(ch, (counts.get(ch) || 0) + 1);
+    }
+    return [...str].filter((ch) => counts.get(ch.toLowerCase()) > 1).join("");
+};
 
 /*
     task-optional-05
@@ -84,6 +92,14 @@ export const keepRepeated = (str) => {
 */
 
 export const uniqueChars = (str) => {
-
-}
-
+    const seen = new Set();
+    const result = [];
+    for (const ch of str) {
+        const lower = ch.toLowerCase();
+        if (!seen.has(lower)) {
+            seen.add(lower);
+            result.push(ch);
+        }
+    }
+    return result.join("");
+};

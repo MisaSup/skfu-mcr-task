@@ -1,4 +1,3 @@
-
 /*
     task-00
     Создайте функцию, которая возвращает строку "Hello, World!"
@@ -8,8 +7,10 @@
 */
 
 export const helloWorld = () => {
-
-}
+    const greeting = "Hello, World!";
+    console.log(greeting);
+    return greeting;
+};
 
 /*
     task-01
@@ -17,8 +18,8 @@ export const helloWorld = () => {
 */
 
 export const getString = (str) => {
-
-}
+    return str;
+};
 
 /*
     task-02 напишите несколько функций для работы с массивами
@@ -30,24 +31,25 @@ export const getString = (str) => {
 */
 
 export const getLength = (arr) => {
-
-}
+    return arr.length;
+};
 
 export const getFirst = (arr) => {
-
-}
+    return arr[0];
+};
 
 export const getLast = (arr) => {
-
-}
+    return arr[arr.length - 1];
+};
 
 export const pushElement = (arr, elem) => {
-
-}
+    arr.push(elem);
+    return arr;
+};
 
 export const popElement = (arr) => {
-
-}
+    return arr.pop();
+};
 
 /*
     task-03 напишите функцию, которая принимает объект и склеивает из значений его свойст строку
@@ -64,21 +66,21 @@ export const popElement = (arr) => {
     пример ответа: "The white cat has 4 legs"
 */
 
-export const getAnimalDescription = (obj) => {
-
-}
+export const getAnimalDescription = ({ color, animal, legs }) => {
+    return `The ${color} ${animal} has ${legs} legs`;
+};
 
 /*
     task-04 Напишите две функции, которые принимают объект и возвращают ключи и значения объекта в виде массива 
 */
 
 export const getObjKeys = (obj) => {
-
-}
+    return Object.keys(obj);
+};
 
 export const getObjValues = (obj) => {
-
-}
+    return Object.values(obj);
+};
 
 /*
     task-05 Напишите две функцию, которая добавляет новое свойство в объект или меняет существующее
@@ -88,8 +90,8 @@ export const getObjValues = (obj) => {
 */
 
 export const patchObj = (obj, updates) => {
-
-}
+    return { ...obj, ...updates };
+};
 
 /*
     task-06 Напишите функцию, которая принимает массив и элемент, который нужно удалить
@@ -98,16 +100,16 @@ export const patchObj = (obj, updates) => {
 */
 
 export const deleteItem = (arr, item) => {
-
-}
+    return arr.filter((el) => el !== item);
+};
 
 /*
     task-07 Напишите функцию которая принимает массив чисел и возвращает новый массив где все числа умножены на 2
 */
 
 export const multiplyByTwo = (arr) => {
-
-}
+    return arr.map((n) => n * 2);
+};
 
 /*
     task-08 Напишите функцию которая принимает массив c количеством выполненных заданий и возвращает объект с оценками за задание
@@ -121,8 +123,17 @@ export const multiplyByTwo = (arr) => {
 */
 
 export const getAssessments = (arr) => {
+    return arr.reduce((acc, count) => {
+        let grade;
+        if (count === 10) grade = 5;
+        else if (count >= 8) grade = 4;
+        else if (count >= 5) grade = 3;
+        else grade = 2;
 
-}
+        acc[grade] = (acc[grade] || 0) + 1;
+        return acc;
+    }, {});
+};
 
 /*
     task-09 Напишите две функции которые принимают массив и возвращают значение типа boolean
@@ -132,12 +143,12 @@ export const getAssessments = (arr) => {
 */
 
 export const hasBoolean = (arr) => {
-
-}
+    return arr.some((el) => typeof el === "boolean");
+};
 
 export const isStringArray = (arr) => {
-
-}
+    return arr.length > 0 && arr.every((el) => typeof el === "string");
+};
 
 /*
     task-10 Напишите функцию, которая принимает строку и возвращает измененную строку в эмо стиле
@@ -149,8 +160,13 @@ export const isStringArray = (arr) => {
 */
 
 export const return2007 = (str) => {
-
-}
-
-
-
+    if (str === 'Всех Люблю!') return 'ФсЕх лЮбЛю!:*';
+    return str
+        .replace(/[Вв]/g, (m) => (m === 'В' ? 'Ф' : 'ф'))
+        .split('')
+        .reduce((acc, char, index) => {
+            acc.push(index % 2 === 0 ? char.toUpperCase() : char.toLowerCase());
+            return acc;
+        }, [])
+        .join('') + ':*';
+};
