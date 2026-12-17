@@ -1,0 +1,79 @@
+.ip-viewer {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.ip-viewer__title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.ip-viewer__subtitle {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.ip-viewer__button {
+  width: 100%;
+  padding: 13px 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ip-viewer__button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.ip-viewer__button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.ip-viewer__result {
+  min-height: 60px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: #111118;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 15px;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.ip-viewer__result.is-loading {
+  border-color: var(--border);
+}
+
+.ip-viewer__result.is-success {
+  border-color: rgba(122, 229, 130, 0.45);
+  color: var(--success);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ip-viewer__result.is-error {
+  border-color: rgba(255, 107, 107, 0.5);
+  background-color: var(--error-bg);
+  color: var(--error);
+}
