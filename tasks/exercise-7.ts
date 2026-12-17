@@ -31,7 +31,7 @@ interface Admin {
     role: string;
 }
 
-type PowerUser = unknown;
+type PowerUser = Omit<User, 'type'> & Omit<Admin, 'type'> & { type: 'powerUser' };
 
 export type Person = User | Admin | PowerUser;
 
@@ -87,7 +87,3 @@ console.log();
 
 console.log('Power users:');
 persons.filter(isPowerUser).forEach(logPerson);
-
-// In case you are stuck:
-// https://www.typescriptlang.org/docs/handbook/utility-types.html
-// https://www.typescriptlang.org/docs/handbook/2/objects.html#intersection-types

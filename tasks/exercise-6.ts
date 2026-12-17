@@ -78,7 +78,7 @@ const users: User[] = [
     }
 ];
 
-export function swap(v1, v2) {
+export function swap<T, U>(v1: T, v2: U): [U, T] {
     return [v2, v1];
 }
 
@@ -118,7 +118,3 @@ function test5() {
 }
 
 [test1, test2, test3, test4, test5].forEach((test) => test());
-
-// In case you are stuck:
-// https://www.typescriptlang.org/docs/handbook/2/objects.html#tuple-types
-// https://www.typescriptlang.org/docs/handbook/2/generics.html
