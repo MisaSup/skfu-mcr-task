@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анкета — BookMate</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="Логотип BookMate"><span>BookMate</span></a>
+    <nav class="main-nav"><a href="index.html">Главная</a><a href="profile.html">Моя анкета</a><a class="active" href="form.html">Заполнить</a></nav>
+  </header>
+
+  <main class="container page-content">
+    <div class="page-heading"><span class="eyebrow">ДАВАЙТЕ ЗНАКОМИТЬСЯ</span><h1>Анкета участника</h1><p>Заполни небольшую форму, чтобы мы узнали о твоих интересах.</p></div>
+
+    <form id="profileForm" class="form-card">
+      <h2>Личная информация</h2>
+      <label>Имя и фамилия<input type="text" name="name" placeholder="Например, Анна Иванова" required></label>
+      <label>Прозвище<input type="text" name="nickname" placeholder="Как к тебе обращаться?"></label>
+      <label>Email<input type="email" name="email" placeholder="name@example.com" required></label>
+      <label>Пароль<input type="password" name="password" placeholder="Придумай пароль" required minlength="4"></label>
+      <div class="two-columns">
+        <label>Возраст<input type="number" name="age" min="1" max="120" placeholder="18" required></label>
+        <label>День рождения<input type="date" name="birthday"></label>
+      </div>
+
+      <h2>О книгах</h2>
+      <label>Любимый жанр
+        <select name="genre" required>
+          <option value="">Выбери жанр</option>
+          <option>Фэнтези</option><option>Фантастика</option><option>Детектив</option>
+          <option>Роман</option><option>Классика</option><option>Нон-фикшн</option>
+        </select>
+      </label>
+      <label>Сколько книг прочитал(а) этим летом?<input type="number" name="books" min="0" max="999" placeholder="5"></label>
+      <label>Любимое слово на английском<input type="text" name="word" placeholder="Например, wonder"></label>
+
+      <fieldset>
+        <legend>Как часто ты читаешь?</legend>
+        <label class="choice"><input type="radio" name="frequency" value="Каждый день" required> Каждый день</label>
+        <label class="choice"><input type="radio" name="frequency" value="Несколько раз в неделю"> Несколько раз в неделю</label>
+        <label class="choice"><input type="radio" name="frequency" value="В свободное время"> В свободное время</label>
+      </fieldset>
+
+      <label>Немного о себе<textarea name="about" rows="4" placeholder="Расскажи о своих интересах..."></textarea></label>
+      <label class="choice consent"><input type="checkbox" name="consent" required> Я согласен(на) на обработку данных</label>
+
+      <div class="form-buttons">
+        <button class="button" type="submit">Сохранить анкету</button>
+        <button class="button button-outline" type="reset">Сбросить</button>
+      </div>
+      <p class="form-note">Данные сохраняются в браузере на этом устройстве.</p>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><img src="images/logo.svg" alt=""><b>BookMate</b></div>
+    <p>Книжный клуб для любителей историй</p>
+    <div class="footer-links"><a href="index.html">Главная</a><a href="profile.html">Профиль</a><a href="form.html">Анкета</a></div>
+    <small>© 2026 BookMate · bookmate@example.com</small>
+  </footer>
+</body>
+</html>
