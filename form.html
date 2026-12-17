@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анкета рекрута — Devil May Cry</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="header-top">
+        <a href="index.html" class="brand">
+          <img src="img/logo.svg" alt="Логотип Devil May Cry" class="logo-img">
+          <span>Devil May Cry</span>
+        </a>
+        <span class="brand-tag">Rank: SSS</span>
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="form.html" class="active" aria-current="page">Анкета</a>
+        <a href="profile.html">Профиль</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h1>Анкета охотника</h1>
+        <p>Укажи данные о себе, стиле боя и арсенале, чтобы получить первый контракт.</p>
+
+        <form action="#" method="post" class="form-stack">
+          <div class="field">
+            <label for="fullname">Имя и фамилия</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Например, Данте Спарда" required>
+          </div>
+
+          <div class="field">
+            <label for="codename">Позывной охотника</label>
+            <input type="text" id="codename" name="codename" placeholder="Например, Son of Sparda" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="hunter@dmc-agency.example" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Пароль от терминала</label>
+            <input type="password" id="password" name="password" placeholder="Минимум 6 символов" minlength="6" required>
+          </div>
+
+          <div class="field">
+            <label for="contracts">Выполнено контрактов</label>
+            <input type="number" id="contracts" name="contracts" min="0" max="9999" placeholder="0" required>
+          </div>
+
+          <div class="field">
+            <label for="birthday">Дата рождения</label>
+            <input type="date" id="birthday" name="birthday" required>
+          </div>
+
+          <div class="field">
+            <label for="style">Основной стиль боя</label>
+            <select id="style" name="style" required>
+              <option value="" disabled selected>Выберите стиль</option>
+              <option value="swordmaster">Swordmaster (мастер клинка)</option>
+              <option value="gunslinger">Gunslinger (стрелок)</option>
+              <option value="trickster">Trickster (скорость и уклонения)</option>
+              <option value="royalguard">Royalguard (контратаки и блок)</option>
+              <option value="darkslayer">Dark Slayer (Ямато)</option>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend>Предпочитаемое оружие</legend>
+            <label class="option-row">
+              <input type="radio" name="weapon_type" value="melee" checked>
+              Ближний бой (Rebellion, Yamato, Red Queen)
+            </label>
+            <label class="option-row">
+              <input type="radio" name="weapon_type" value="ranged">
+              Огнестрел (Ebony & Ivory, Blue Rose)
+            </label>
+            <label class="option-row">
+              <input type="radio" name="weapon_type" value="devil_arms">
+              Демоническое оружие и Devil Breaker
+            </label>
+          </fieldset>
+
+          <div class="field">
+            <label for="about">Опыт, любимый босс и девиз</label>
+            <textarea id="about" name="about" placeholder="Расскажи, кого из боссов одолел и что берёшь на задание..."></textarea>
+          </div>
+
+          <label class="option-row">
+            <input type="checkbox" name="alerts" value="yes" checked>
+            Получать срочные уведомления о разломах
+          </label>
+
+          <label class="option-row">
+            <input type="checkbox" name="consent" value="yes" required>
+            Подтверждаю согласие на обработку данных и риск встречи с демонами
+          </label>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">Отправить</button>
+            <button type="reset" class="btn btn-secondary">Сбросить</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a href="index.html" class="footer-brand">
+          <img src="img/logo.svg" alt="Логотип DMC" class="logo-img">
+          <span>Devil May Cry</span>
+        </a>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="index.html">Главная</a>
+          <a href="form.html">Анкета</a>
+          <a href="profile.html">Профиль</a>
+        </nav>
+      </div>
+      <div class="footer-contacts">
+        <span>Связь: <a href="mailto:order@dmc-agency.example">order@dmc-agency.example</a></span>
+        <span>Телефон: +7 (000) 666-01-99</span>
+        <span>Офис: вывеска «Devil May Cry» (приём заказов 24/7)</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
