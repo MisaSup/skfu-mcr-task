@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя анкета — BookMate</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="images/logo.svg" alt="Логотип BookMate"><span>BookMate</span></a>
+    <nav class="main-nav"><a href="index.html">Главная</a><a class="active" href="profile.html">Моя анкета</a><a href="form.html">Заполнить</a></nav>
+  </header>
+
+  <main class="container page-content">
+    <div class="page-heading"><span class="eyebrow">УЧАСТНИК BOOKMATE</span><h1>Моя анкета</h1><p>Здесь собрана информация о тебе.</p></div>
+
+    <section class="profile-card">
+      <div class="profile-top">
+        <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Фото пользователя">
+        <div><span class="eyebrow">ПРОФИЛЬ УЧАСТНИКА</span><h2 id="profileName">Новый читатель</h2><p id="profileNickname">@nickname</p></div>
+      </div>
+      <h3>Личная информация</h3>
+      <div class="details">
+        <div><span>Email</span><b id="profileEmail">Не заполнено</b></div>
+        <div><span>Возраст</span><b id="profileAge">—</b></div>
+        <div><span>День рождения</span><b id="profileBirthday">—</b></div>
+      </div>
+      <h3>Книжные предпочтения</h3>
+      <div class="details">
+        <div><span>Любимый жанр</span><b id="profileGenre">—</b></div>
+        <div><span>Книг за лето</span><b id="profileBooks">—</b></div>
+        <div><span>Любимое английское слово</span><b id="profileWord">—</b></div>
+        <div><span>Как часто читает</span><b id="profileFrequency">—</b></div>
+      </div>
+      <h3>О себе</h3>
+      <p class="about-text" id="profileAbout">Пока ничего не рассказано.</p>
+      <a class="button full-button" href="form.html">Редактировать анкету</a>
+    </section>
+
+    <section class="form-card password-card">
+      <h2>Изменение пароля</h2>
+      <form id="passwordForm">
+        <label>Введите текущий пароль<input type="password" name="oldPassword" required></label>
+        <label>Введите новый пароль<input type="password" name="newPassword" minlength="4" required></label>
+        <label>Повторите новый пароль<input type="password" name="repeatPassword" minlength="4" required></label>
+        <button class="button button-outline" type="submit">Изменить пароль</button>
+        <p class="form-note" id="passwordMessage">Для учебного проекта пароль проверяется локально.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><img src="images/logo.svg" alt=""><b>BookMate</b></div>
+    <p>Книжный клуб для любителей историй</p>
+    <div class="footer-links"><a href="index.html">Главная</a><a href="profile.html">Профиль</a><a href="form.html">Анкета</a></div>
+    <small>© 2026 BookMate · bookmate@example.com</small>
+  </footer>
+</body>
+</html>
