@@ -1,0 +1,16 @@
+const ProfileSection = () => {
+    return `
+      <section class="hero" aria-labelledby="hero-title">
+        <img class="hero__img" src="assets/hero.svg" alt="Болид Формулы-1 на трассе">
+        <div class="hero__body">
+          <h1 class="hero__title" id="hero-title">Стань частью <span>Pit Lane</span></h1>
+          <p class="hero__text">Анкета болельщика Формулы-1: расскажи о своей команде, пилоте и любви к гонкам.</p>
+          <div class="btn-row">
+            <a class="btn btn--ghost" href="profile.html">Мой профиль</a>
+          </div>
+        </div>
+      </section>
+    `;
+};
+
+export default ProfileSection;
