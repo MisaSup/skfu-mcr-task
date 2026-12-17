@@ -18,6 +18,34 @@
     - для формата DD.MM.YYYY пригодятся getDate(), getMonth(), getFullYear()
 */
 
-export const formatTimeAgo = (date) => {
+const pad2 = (n) => String(n).padStart(2, '0');
 
-}
+export const formatTimeAgo = (date) => {
+    const target = date instanceof Date ? date : new Date(date);
+    const diffMs = Date.now() - target.getTime();
+
+    if (diffMs < 60 * 1000) {
+        return 'just now';
+    }
+
+    if (diffMs < 60 * 60 * 1000) {
+        const minutes = Math.floor(diffMs / (60 * 1000));
+        return minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
+    }
+
+    if (diffMs < 24 * 60 * 60 * 1000) {
+        const hours = Math.floor(diffMs / (60 * 60 * 1000));
+        return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+    }
+
+    if (diffMs < 48 * 60 * 60 * 1000) {
+        return 'yesterday';
+    }
+
+    if (diffMs < 7 * 24 * 60 * 60 * 1000) {
+        const days = Math.floor(diffMs / (24 * 60 * 60 * 1000));
+        return `${days} days ago`;
+    }
+
+    return `${pad2(target.getDate())}.${pad2(target.getMonth() + 1)}.${target.getFullYear()}`;
+};

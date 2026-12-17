@@ -20,6 +20,23 @@
     - значения должны быть целыми (Math.floor)
 */
 
-export const getCountdown = (futureDate) => {
+const SECOND = 1000;
+const MINUTE = 60 * SECOND;
+const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
 
-}
+export const getCountdown = (futureDate) => {
+    const target = futureDate instanceof Date ? futureDate : new Date(futureDate);
+    const diffMs = target.getTime() - Date.now();
+
+    if (diffMs <= 0) {
+        return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+    }
+
+    const days = Math.floor(diffMs / DAY);
+    const hours = Math.floor((diffMs % DAY) / HOUR);
+    const minutes = Math.floor((diffMs % HOUR) / MINUTE);
+    const seconds = Math.floor((diffMs % MINUTE) / SECOND);
+
+    return { days, hours, minutes, seconds };
+};
