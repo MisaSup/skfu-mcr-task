@@ -1,4 +1,3 @@
-
 /*
     task-optional-00
     Напишите рекурсивную функцию, которая возвращает факториал числа
@@ -8,8 +7,11 @@
 */
 
 export const factorial = (n) => {
-
-}
+    if (n <= 1) {
+        return 1;
+    }
+    return n * factorial(n - 1);
+};
 
 /*
     task-optional-01
@@ -22,8 +24,17 @@ export const factorial = (n) => {
 */
 
 export const fibonacci = (index) => {
-
-}
+    if (index < 0) {
+        return -1;
+    }
+    if (index === 0) {
+        return 0;
+    }
+    if (index === 1) {
+        return 1;
+    }
+    return fibonacci(index - 1) + fibonacci(index - 2);
+};
 
 /*
     task-optional-02
@@ -33,8 +44,8 @@ export const fibonacci = (index) => {
 */
 
 export const isFalsy = (value) => {
-    
-}
+    return !value;
+};
 
 /*
     task-optional-03
@@ -46,8 +57,9 @@ export const isFalsy = (value) => {
 */
 
 export const palindrome = (str) => {
-
-}
+    const reversed = str.split('').reverse().join('');
+    return str === reversed;
+};
 
 /*
     task-optional-04
@@ -65,8 +77,22 @@ export const palindrome = (str) => {
 */
 
 export const keepRepeated = (str) => {
+    const counts = new Map();
 
-}
+    for (const char of str) {
+        const key = char.toLowerCase();
+        counts.set(key, (counts.get(key) || 0) + 1);
+    }
+
+    let result = '';
+    for (const char of str) {
+        if (counts.get(char.toLowerCase()) > 1) {
+            result += char;
+        }
+    }
+
+    return result;
+};
 
 /*
     task-optional-05
@@ -84,6 +110,43 @@ export const keepRepeated = (str) => {
 */
 
 export const uniqueChars = (str) => {
+    const seen = new Set();
+    let result = '';
 
-}
+    for (const char of str) {
+        const key = char.toLowerCase();
+        if (!seen.has(key)) {
+            seen.add(key);
+            result += char;
+        }
+    }
 
+    return result;
+};
+
+
+/*
+    Пример: сортировка вставками
+    insertionSort(arr) принимает массив и возвращает новый массив,
+    отсортированный по возрастанию
+    Исходный массив не мутируется
+    insertionSort([5, 2, 4, 6, 1, 3]) -> [1, 2, 3, 4, 5, 6]
+*/
+
+export const insertionSort = (arr) => {
+    const result = [...arr];
+
+    for (let i = 1; i < result.length; i += 1) {
+        const current = result[i];
+        let j = i - 1;
+
+        while (j >= 0 && result[j] > current) {
+            result[j + 1] = result[j];
+            j -= 1;
+        }
+
+        result[j + 1] = current;
+    }
+
+    return result;
+};
