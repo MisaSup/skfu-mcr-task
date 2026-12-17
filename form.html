@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анкета - Книжный клуб "Читалочка"</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/150x50?text=Читалочка" alt="Логотип">
+            </div>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="profile.html" class="nav-link">Профиль</a>
+                <a href="form.html" class="nav-link active">Анкета</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1 class="page-title">Анкета участника</h1>
+            <p class="form-intro">Заполните форму, чтобы присоединиться к книжному клубу "Читалочка"</p>
+
+            <form class="form" action="#" method="POST" novalidate>
+                <!-- Текстовые поля -->
+                <div class="form-group">
+                    <label for="firstName">Имя *</label>
+                    <input type="text" id="firstName" name="firstName" required placeholder="Введите ваше имя">
+                </div>
+
+                <div class="form-group">
+                    <label for="nickname">Прозвище / Псевдоним</label>
+                    <input type="text" id="nickname" name="nickname" placeholder="Ваше литературное прозвище">
+                </div>
+
+                <div class="form-group">
+                    <label for="favoriteWord">Любимое слово на английском</label>
+                    <input type="text" id="favoriteWord" name="favoriteWord" placeholder="Например: serendipity">
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required placeholder="ваш@email.ru">
+                </div>
+
+                <!-- Пароль -->
+                <div class="form-group">
+                    <label for="password">Пароль *</label>
+                    <input type="password" id="password" name="password" required minlength="8" placeholder="Минимум 8 символов">
+                </div>
+
+                <!-- Число -->
+                <div class="form-group">
+                    <label for="booksRead">Количество прочитанных книг за лето</label>
+                    <input type="number" id="booksRead" name="booksRead" min="0" max="1000" placeholder="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="age">Возраст</label>
+                    <input type="number" id="age" name="age" min="10" max="100" placeholder="Ваш возраст">
+                </div>
+
+                <div class="form-group">
+                    <label for="luckyNumber">Счастливое число</label>
+                    <input type="number" id="luckyNumber" name="luckyNumber" min="1" max="100" placeholder="Ваше счастливое число">
+                </div>
+
+                <!-- Дата -->
+                <div class="form-group">
+                    <label for="birthday">День рождения</label>
+                    <input type="date" id="birthday" name="birthday">
+                </div>
+
+                <div class="form-group">
+                    <label for="joindate">Дата начала участия в клубе</label>
+                    <input type="date" id="joindate" name="joindate">
+                </div>
+
+                <!-- Select -->
+                <div class="form-group">
+                    <label for="genre">Любимый жанр книг *</label>
+                    <select id="genre" name="genre" required>
+                        <option value="">Выберите жанр</option>
+                        <option value="fiction">Художественная литература</option>
+                        <option value="fantasy">Фэнтези</option>
+                        <option value="science">Научная литература</option>
+                        <option value="mystery">Детективы</option>
+                        <option value="romance">Романы</option>
+                        <option value="classic">Классика</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+
+                <!-- Radio -->
+                <div class="form-group">
+                    <label>Частота чтения *</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="readingFrequency" value="daily" required>
+                            Ежедневно
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="readingFrequency" value="weekly">
+                            Несколько раз в неделю
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="readingFrequency" value="monthly">
+                            Раз в месяц или реже
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Checkbox -->
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="dataConsent" required>
+                        Согласие на обработку персональных данных *
+                    </label>
+                </div>
+
+                <!-- Textarea -->
+                <div class="form-group">
+                    <label for="about">Немного о себе</label>
+                    <textarea id="about" name="about" rows="4" placeholder="Расскажите о своих любимых книгах и авторах..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="joke">Несмешной анекдот</label>
+                    <textarea id="joke" name="joke" rows="3" placeholder="Поделитесь шуткой (или не шуткой)..."></textarea>
+                </div>
+
+                <!-- Кнопки -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Отправить анкету</button>
+                    <button type="reset" class="btn btn-secondary">Сбросить</button>
+                </div>
+            </form>
+
+            <p class="form-note">* Обязательные для заполнения поля</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="https://via.placeholder.com/100x30?text=Читалочка" alt="Логотип">
+                </div>
+                <nav class="footer-nav">
+                    <a href="index.html">Главная</a>
+                    <a href="profile.html">Профиль</a>
+                    <a href="form.html">Анкета</a>
+                </nav>
+                <div class="footer-contact">
+                    <p>📧 email@читалочка.ru</p>
+                    <p>📱 +7 (999) 123-45-67</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Книжный клуб "Читалочка". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
