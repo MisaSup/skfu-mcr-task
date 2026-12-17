@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль охотника — Devil May Cry</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="site-header">
+      <div class="header-top">
+        <a href="index.html" class="brand">
+          <img src="img/logo.svg" alt="Логотип Devil May Cry" class="logo-img">
+          <span>Devil May Cry</span>
+        </a>
+        <span class="brand-tag">Rank: SSS</span>
+      </div>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="index.html">Главная</a>
+        <a href="form.html">Анкета</a>
+        <a href="profile.html" class="active" aria-current="page">Профиль</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="profile-head">
+          <img src="img/avatar.svg" alt="Портрет охотника Данте" class="avatar">
+          <div>
+            <h1 class="profile-name">Данте Спарда</h1>
+            <p class="profile-sub">Позывной: Son of Sparda</p>
+            <span class="rank-pill">Legendary Devil Hunter</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Данные анкеты</h2>
+        <dl class="profile-fields">
+          <div class="profile-item">
+            <dt>Имя и фамилия</dt>
+            <dd>Данте Спарда</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Позывной охотника</dt>
+            <dd>Son of Sparda</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Email</dt>
+            <dd>dante@dmc-agency.example</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Пароль от терминала</dt>
+            <dd>••••••••</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Выполнено контрактов</dt>
+            <dd>142</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Дата рождения</dt>
+            <dd>14 марта 1974</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Основной стиль боя</dt>
+            <dd>Swordmaster (мастер клинка)</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Предпочитаемое оружие</dt>
+            <dd>Ближний бой (Rebellion, Yamato, Red Queen)</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Опыт, любимый босс и девиз</dt>
+            <dd>Люблю пиццу, клубничный пломбир и эффектные комбо. Лучший спарринг-партнёр — брат Вергилий. Девиз: «Jackpot!»</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Уведомления о разломах</dt>
+            <dd>Включены</dd>
+          </div>
+          <div class="profile-item">
+            <dt>Согласие на обработку данных и риск</dt>
+            <dd>Подтверждено</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>Изменение пароля</h2>
+        <form action="#" method="post" class="form-stack">
+          <div class="field">
+            <label for="current-password">Введите пароль</label>
+            <input type="password" id="current-password" name="current_password" placeholder="Текущий пароль" required>
+          </div>
+
+          <div class="field">
+            <label for="new-password">Введите новый пароль</label>
+            <input type="password" id="new-password" name="new_password" placeholder="Минимум 6 символов" minlength="6" required>
+          </div>
+
+          <div class="field">
+            <label for="confirm-password">Повторите новый пароль</label>
+            <input type="password" id="confirm-password" name="confirm_password" placeholder="Повторите новый пароль" minlength="6" required>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Обновить пароль</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a href="index.html" class="footer-brand">
+          <img src="img/logo.svg" alt="Логотип DMC" class="logo-img">
+          <span>Devil May Cry</span>
+        </a>
+        <nav class="footer-nav" aria-label="Навигация в подвале">
+          <a href="index.html">Главная</a>
+          <a href="form.html">Анкета</a>
+          <a href="profile.html">Профиль</a>
+        </nav>
+      </div>
+      <div class="footer-contacts">
+        <span>Связь: <a href="mailto:order@dmc-agency.example">order@dmc-agency.example</a></span>
+        <span>Телефон: +7 (000) 666-01-99</span>
+        <span>Офис: вывеска «Devil May Cry» (приём заказов 24/7)</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
