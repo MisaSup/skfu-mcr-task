@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Орбита · Анкета</title>
+  <link rel="icon" href="orbit.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="logo" href="index.html"><img src="orbit.svg" width="32" alt="">Орбита</a><nav><a href="profile.html">Профиль</a><a aria-current="page" href="form.html">Анкета</a></nav></header>
+  <main>
+    
+    <h1>Анкета участника</h1>
+    <form>
+      <label>Имя<input name="username" required maxlength="45"></label>
+      <label>Электронная почта<input type="email" name="email" required></label>
+      <label>Возраст<input type="number" name="age" min="1" max="120" required></label>
+      <label>Первая встреча<input type="date" name="date" required></label>
+      <label>Интересы
+        <select name="topic">
+          <option>Планеты</option><option>Созвездия</option><option>Астрофото</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Опыт наблюдений</legend>
+        <label><input type="radio" name="level" value="beginner" checked> Только начинаю</label>
+        <label><input type="radio" name="level" value="advanced"> Уже наблюдал за звёздами</label>
+      </fieldset>
+      <label>О себе<textarea name="about" rows="3"></textarea></label>
+      <label><input type="checkbox" name="agree" required> Согласие на обработку данных</label>
+      <label>Пароль<input type="password" autocomplete="new-password" minlength="6" required></label>
+      <small>Учебная форма. Используй вымышленные данные. Пароли не сохраняются.</small>
+      <div class="buttons">
+        <button type="submit">Сохранить</button>
+        <button type="reset">Сбросить</button>
+      </div>
+      <output></output>
+    </form>
+    <script src="form.js"></script>
+  </main>
+  <footer>
+    <a class="logo" href="index.html"><img src="orbit.svg" width="32" alt="">Орбита</a><nav><a href="profile.html">Профиль</a><a aria-current="page" href="form.html">Анкета</a></nav>
+    <a href="mailto:orbit@example.org">orbit@example.org</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,49 @@
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  max-width: 430px;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #10152a;
+  color: #f9f7ef;
+}
+header, footer, nav, .logo, .buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+header, footer { padding: 18px 20px; font-size: 14px }
+footer { border-top: 1px solid #353d58; flex-wrap: wrap }
+.logo { font-weight: bold; font-size: 18px; gap: 6px }
+a { color: inherit; text-decoration: none }
+a:hover, [aria-current], small, legend { color: #ffb773 }
+main { flex: 1; padding: 24px 22px 40px }
+h1 { font-size: 36px; line-height: 1.1; margin: 12px 0 22px }
+p { color: #c4cce0 }
+.sky {
+  padding: 36px 22px;
+  background: radial-gradient(circle at 75% 30%, #54498a, transparent 53%), #242b50;
+  border-radius: 26px;
+}
+.sky img { display: block; width: 65%; margin: 0 auto 30px }
+.avatar { width: 96px; height: 96px; border-radius: 50%; object-fit: cover }
+form, fieldset { display: grid; gap: 16px }
+fieldset { border: 1px solid #495070; border-radius: 14px; min-width: 0 }
+input, textarea, select, button, .join {
+  font: inherit;
+  color: inherit;
+  background: #202946;
+  border: 1px solid #495070;
+  border-radius: 12px;
+  padding: 11px;
+  color-scheme: dark;
+}
+input:not([type=radio],[type=checkbox]), textarea, select { width: 100%; margin-top: 5px }
+input { accent-color: #ffb773 }
+button, .join { flex: 1; cursor: pointer; font-weight: bold }
+.join, button[type=submit] { background: #ffb773; color: #181931; border: 0 }
+.join { display: block; text-align: center; margin-top: 24px }
+.join:hover { color: #181931; background: #ffd3a9 }
