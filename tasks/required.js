@@ -8,7 +8,9 @@
 */
 
 export const helloWorld = () => {
-
+    const greeting = 'Hello, World!';
+    console.log(greeting);
+    return greeting;
 }
 
 /*
@@ -17,7 +19,7 @@ export const helloWorld = () => {
 */
 
 export const getString = (str) => {
-
+    return typeof str === 'string' ? str : undefined;
 }
 
 /*
@@ -30,23 +32,23 @@ export const getString = (str) => {
 */
 
 export const getLength = (arr) => {
-
+    return arr.length;
 }
 
 export const getFirst = (arr) => {
-
+    return arr[0];
 }
 
 export const getLast = (arr) => {
-
+    return arr[arr.length - 1];
 }
 
 export const pushElement = (arr, elem) => {
-
+    return [...arr, elem];
 }
 
 export const popElement = (arr) => {
-
+    return arr[arr.length - 1];
 }
 
 /*
@@ -65,7 +67,8 @@ export const popElement = (arr) => {
 */
 
 export const getAnimalDescription = (obj) => {
-
+    const { animal, legs, color } = obj;
+    return `The ${color} ${animal} has ${legs} legs`;
 }
 
 /*
@@ -73,11 +76,11 @@ export const getAnimalDescription = (obj) => {
 */
 
 export const getObjKeys = (obj) => {
-
+    return Object.keys(obj);
 }
 
 export const getObjValues = (obj) => {
-
+    return Object.values(obj);
 }
 
 /*
@@ -88,7 +91,7 @@ export const getObjValues = (obj) => {
 */
 
 export const patchObj = (obj, updates) => {
-
+    return { ...obj, ...updates };
 }
 
 /*
@@ -98,7 +101,7 @@ export const patchObj = (obj, updates) => {
 */
 
 export const deleteItem = (arr, item) => {
-
+    return arr.filter((el) => el !== item);
 }
 
 /*
@@ -106,7 +109,7 @@ export const deleteItem = (arr, item) => {
 */
 
 export const multiplyByTwo = (arr) => {
-
+    return arr.map((n) => n * 2);
 }
 
 /*
@@ -121,9 +124,17 @@ export const multiplyByTwo = (arr) => {
 */
 
 export const getAssessments = (arr) => {
-
+    const result = {};
+    for (const score of arr) {
+        let grade;
+        if (score === 10) grade = 5;
+        else if (score >= 8) grade = 4;
+        else if (score >= 5) grade = 3;
+        else grade = 2;
+        result[grade] = (result[grade] || 0) + 1;
+    }
+    return result;
 }
-
 /*
     task-09 Напишите две функции которые принимают массив и возвращают значение типа boolean
     hasBoolean - true если в массиве хотя бы один элемент является boolean
@@ -132,11 +143,11 @@ export const getAssessments = (arr) => {
 */
 
 export const hasBoolean = (arr) => {
-
+    return arr.some((el) => typeof el === 'boolean');
 }
 
 export const isStringArray = (arr) => {
-
+    return arr.length > 0 && arr.every((el) => typeof el === 'string');
 }
 
 /*
@@ -149,7 +160,14 @@ export const isStringArray = (arr) => {
 */
 
 export const return2007 = (str) => {
-
+    return str
+        .replace(/в/gi, (ch) => (ch === 'В' ? 'Ф' : 'ф'))
+        .split('')
+        .reduce((acc, ch, i) => {
+            acc.push(i % 2 === 0 ? ch.toUpperCase() : ch.toLowerCase());
+            return acc;
+        }, [])
+        .join('') + ':*';
 }
 
 
