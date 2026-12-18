@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta http-equiv="charset" content="windws-1251">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анкета — Книжный клуб</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <img src="images/logo.png" alt="Логотип" class="logo">
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="form.html">Анкета</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <h1>Анкета участника</h1>
+    <form class="form">
+      <label>Имя
+        <input type="text" name="name" required>
+      </label>
+
+      <label>Email
+        <input type="email" name="email" required>
+      </label>
+
+      <label>Пароль
+        <input type="password" name="password" required>
+      </label>
+
+      <label>Возраст
+        <input type="number" name="age" min="10" max="100">
+      </label>
+
+      <label>Дата рождения
+        <input type="date" name="birthdate">
+      </label>
+
+      <label>Любимый жанр
+        <select name="genre">
+          <option>Фантастика</option>
+          <option>Детектив</option>
+          <option>Роман</option>
+        </select>
+      </label>
+
+      <fieldset>
+        <legend>Любимое время для чтения</legend>
+        <label><input type="radio" name="time" value="morning"> Утро</label>
+        <label><input type="radio" name="time" value="evening"> Вечер</label>
+        <label><input type="radio" name="time" value="night"> Ночь</label>
+      </fieldset>
+
+      <label>
+        <input type="checkbox" name="agree" required>
+        Согласен на обработку данных
+      </label>
+
+      <label>О себе
+        <textarea name="about" rows="4"></textarea>
+      </label>
+
+      <button type="submit" class="btn">Отправить</button>
+      <button type="reset" class="btn btn-secondary">Сбросить</button>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <img src="images/logo.png" alt="Логотип" class="logo-small">
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="form.html">Анкета</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <p>Контакты: club@example.com</p>
+  </footer>
+</body>
+</html>
