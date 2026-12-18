@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "IpExpo",
+    "slug": "ipexpo",
+    "scheme": "ipexpo",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
