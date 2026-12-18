@@ -1,0 +1,42 @@
+.ip-viewer {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.ip-viewer h1 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.ip-viewer__button {
+  display: inline-block;
+  padding: 10px 20px;
+  background: #3a7bd5;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.ip-viewer__button:hover {
+  background: #2f65b0;
+}
+
+.ip-viewer__button:disabled {
+  background: #a0b4d0;
+  cursor: not-allowed;
+}
+
+.ip-viewer__result {
+  margin-top: 16px;
+  font-size: 18px;
+  min-height: 24px;
+}
+
+.ip-viewer__error {
+  color: #d93025;
+}
