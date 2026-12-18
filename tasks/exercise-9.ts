@@ -29,6 +29,17 @@ export interface IPerson {
 }
 
 export class Person implements IPerson {
+    private firstName: string;
+    private lastName: string;
+    protected birthDate: Date;
+    constructor(firstName:string, lastName: string, birthDate:Date){
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.birthDate = birthDate;
+    }
+    public getFullName(): string {
+        return `${this.firstName} ${this.lastName}`
+    }
     // TODO: add fields, constructor and getFullName()
 }
 
