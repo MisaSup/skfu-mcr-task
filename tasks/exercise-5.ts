@@ -1,26 +1,3 @@
-/*
-
-Intro:
-
-    Time to filter the data! In order to be flexible
-    we filter users using a number of criteria and
-    return only those matching all of the criteria.
-    We don't need Admins yet, we only filter Users.
-
-Exercise:
-
-    Without duplicating type structures, modify
-    filterUsers function definition so that we can
-    pass only those criteria which are needed,
-    and not the whole User information as it is
-    required now according to typing.
-
-Higher difficulty bonus exercise:
-
-    Exclude "type" from filter criteria.
-
-*/
-
 interface User {
     type: 'user';
     name: string;
@@ -47,7 +24,7 @@ export const persons: Person[] = [
     },
     {
         type: 'user',
-        name: 'Kate Müller',
+        name: 'Kate M?ller',
         age: 23,
         occupation: 'Astronaut'
     },
@@ -85,9 +62,9 @@ export function logPerson(person: Person) {
     console.log(` - ${person.name}, ${person.age}, ${additionalInformation}`);
 }
 
-export function filterUsers(persons: Person[], criteria: User): User[] {
+export function filterUsers(persons: Person[], criteria: Partial<Omit<User, 'type'>>): User[] {
     return persons.filter(isUser).filter((user) => {
-        const criteriaKeys = Object.keys(criteria) as (keyof User)[];
+        const criteriaKeys = Object.keys(criteria) as (keyof Omit<User, 'type'>)[];
         return criteriaKeys.every((fieldName) => {
             return user[fieldName] === criteria[fieldName];
         });
@@ -102,7 +79,3 @@ filterUsers(
         age: 23
     }
 ).forEach(logPerson);
-
-// In case you are stuck:
-// https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype
-// https://www.typescriptlang.org/docs/handbook/release-notes/typescript-2-8.html#predefined-conditional-types

@@ -1,32 +1,3 @@
-/*
-
-Intro:
-
-    PowerUsers idea was bad. Once those users got
-    extended permissions, they started bullying others
-    and we lost a lot of great users.
-    As a response we spent all the remaining money
-    on the marketing and got even more users.
-    We need to start preparing to move everything to a
-    real database. For now we just do some mocks.
-
-    The server API format was decided to be the following:
-
-    In case of success: { status: 'success', data: RESPONSE_DATA }
-    In case of error: { status: 'error', error: ERROR_MESSAGE }
-
-    The API engineer started creating types for this API and
-    quickly figured out that the amount of types needed to be
-    created is too big.
-
-Exercise:
-
-    Remove UsersApiResponse and AdminsApiResponse types
-    and use generic type ApiResponse in order to specify API
-    response formats for each of the functions.
-
-*/
-
 interface User {
     type: 'user';
     name: string;
@@ -41,130 +12,83 @@ interface Admin {
     role: string;
 }
 
-type Person = User | Admin;
+function logUser(user: User) {
+    const pos = users.indexOf(user) + 1;
+    console.log(` - #${pos} User: ${user.name}, ${user.age}, ${user.occupation}`);
+}
+
+function logAdmin(admin: Admin) {
+    const pos = admins.indexOf(admin) + 1;
+    console.log(` - #${pos} Admin: ${admin.name}, ${admin.age}, ${admin.role}`);
+}
 
 const admins: Admin[] = [
-    { type: 'admin', name: 'Jane Doe', age: 32, role: 'Administrator' },
-    { type: 'admin', name: 'Bruce Willis', age: 64, role: 'World saver' }
+    {
+        type: 'admin',
+        name: 'Will Bruces',
+        age: 30,
+        role: 'Overseer'
+    },
+    {
+        type: 'admin',
+        name: 'Steve',
+        age: 40,
+        role: 'Steve'
+    }
 ];
 
 const users: User[] = [
-    { type: 'user', name: 'Max Mustermann', age: 25, occupation: 'Chimney sweep' },
-    { type: 'user', name: 'Kate Müller', age: 23, occupation: 'Astronaut' }
+    {
+        type: 'user',
+        name: 'Moses',
+        age: 70,
+        occupation: 'Desert guide'
+    },
+    {
+        type: 'user',
+        name: 'Superman',
+        age: 28,
+        occupation: 'Ordinary person'
+    }
 ];
 
-export type ApiResponse<T> = unknown;
-
-type AdminsApiResponse = (
-    {
-        status: 'success';
-        data: Admin[];
-    } |
-    {
-        status: 'error';
-        error: string;
-    }
-);
-
-export function requestAdmins(callback: (response: AdminsApiResponse) => void) {
-    callback({
-        status: 'success',
-        data: admins
-    });
+export function swap<T, U>(v1: T, v2: U): [U, T] {
+    return [v2, v1];
 }
 
-type UsersApiResponse = (
-    {
-        status: 'success';
-        data: User[];
-    } |
-    {
-        status: 'error';
-        error: string;
-    }
-);
-
-export function requestUsers(callback: (response: UsersApiResponse) => void) {
-    callback({
-        status: 'success',
-        data: users
-    });
+function test1() {
+    console.log('test1:');
+    const [secondUser, firstAdmin] = swap(admins[0], users[1]);
+    logUser(secondUser);
+    logAdmin(firstAdmin);
 }
 
-export function requestCurrentServerTime(callback: (response: unknown) => void) {
-    callback({
-        status: 'success',
-        data: Date.now()
-    });
+function test2() {
+    console.log('test2:');
+    const [secondAdmin, firstUser] = swap(users[0], admins[1]);
+    logAdmin(secondAdmin);
+    logUser(firstUser);
 }
 
-export function requestCoffeeMachineQueueLength(callback: (response: unknown) => void) {
-    callback({
-        status: 'error',
-        error: 'Numeric value has exceeded Number.MAX_SAFE_INTEGER.'
-    });
+function test3() {
+    console.log('test3:');
+    const [secondUser, firstUser] = swap(users[0], users[1]);
+    logUser(secondUser);
+    logUser(firstUser);
 }
 
-function logPerson(person: Person) {
-    console.log(
-        ` - ${person.name}, ${person.age}, ${person.type === 'admin' ? person.role : person.occupation}`
-    );
+function test4() {
+    console.log('test4:');
+    const [firstAdmin, secondAdmin] = swap(admins[1], admins[0]);
+    logAdmin(firstAdmin);
+    logAdmin(secondAdmin);
 }
 
-function startTheApp(callback: (error: Error | null) => void) {
-    requestAdmins((adminsResponse) => {
-        console.log('Admins:');
-        if (adminsResponse.status === 'success') {
-            adminsResponse.data.forEach(logPerson);
-        } else {
-            return callback(new Error(adminsResponse.error));
-        }
-
-        console.log();
-
-        requestUsers((usersResponse) => {
-            console.log('Users:');
-            if (usersResponse.status === 'success') {
-                usersResponse.data.forEach(logPerson);
-            } else {
-                return callback(new Error(usersResponse.error));
-            }
-
-            console.log();
-
-            requestCurrentServerTime((serverTimeResponse) => {
-                console.log('Server time:');
-                if (serverTimeResponse.status === 'success') {
-                    console.log(`   ${new Date(serverTimeResponse.data).toLocaleString()}`);
-                } else {
-                    return callback(new Error(serverTimeResponse.error));
-                }
-
-                console.log();
-
-                requestCoffeeMachineQueueLength((coffeeMachineQueueLengthResponse) => {
-                    console.log('Coffee machine queue length:');
-                    if (coffeeMachineQueueLengthResponse.status === 'success') {
-                        console.log(`   ${coffeeMachineQueueLengthResponse.data}`);
-                    } else {
-                        return callback(new Error(coffeeMachineQueueLengthResponse.error));
-                    }
-
-                    callback(null);
-                });
-            });
-        });
-    });
+function test5() {
+    console.log('test5:');
+    const [stringValue, numericValue] = swap(123, 'Hello World');
+    console.log(` - String: ${stringValue}`);
+    console.log(` - Numeric: ${numericValue}`);
 }
 
-startTheApp((e: Error | null) => {
-    console.log();
-    if (e) {
-        console.log(`Error: "${e.message}", but it's fine, sometimes errors are inevitable.`)
-    } else {
-        console.log('Success!');
-    }
-});
-
-// In case you are stuck:
-// https://www.typescriptlang.org/docs/handbook/2/generics.html
+[test1, test2, test3, test4, test5].forEach((test) => test());
