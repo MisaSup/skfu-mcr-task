@@ -31,7 +31,7 @@ interface Admin {
     role: string;
 }
 
-type PowerUser = unknown;
+type PowerUser = Omit<User, 'type'> & Pick<Admin, 'role'> & { type: 'powerUser' };
 
 export type Person = User | Admin | PowerUser;
 
