@@ -1,6 +1,6 @@
 import { Platform, Text, View, StyleSheet } from "react-native";
 import { Link } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import Button from '@/components/button';
 import  ImageViewer  from '@/components/image-viewer';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -11,11 +11,15 @@ import EmojiPicker from '@/components/emoji-picker';
 import type { ImageSource } from 'expo-image';
 import EmojiList from '@/components/emoji-list';
 import EmojiSticker from '@/components/emoji-sticker';
+import { usePermissions } from 'expo-media-library';
+import { captureRef } from 'react-native-view-shot';
+import * as MediaLibrary from 'expo-media-library';
 
 const PlaceholderImage = require('@/assets/images/background-image.png');
 
 export default function Index() {
-  const onModalClose = () => setIsModalVisible(false);
+  const imageRef = useRef<ComponentRef<typeof View>>(null);
+  const [permissionResponse, requestPermission] = usePermissions({ writeOnly: true });
   const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
   const [showAppOptions, setShowAppOptions] = useState<boolean>(false);
   const [isModalVisible, setIsModalVisible] = useState<boolean>(false);
@@ -34,8 +38,7 @@ export default function Index() {
       alert('You did not select any image.');
     }
   };
-
-  const onReset = () => {
+const onReset = () => {
     setShowAppOptions(false);
   };
 
@@ -43,13 +46,44 @@ export default function Index() {
     setIsModalVisible(true);
   };
 
-  const onSaveImageAsync = async () => {
+  const onModalClose = () => {
     setIsModalVisible(false);
+  };
+
+  const onSaveImageAsync = async () => {
+    if (Platform.OS !== 'web'){
+    try {
+      const localUri = await captureRef(imageRef, {
+        height: 440,
+        quality: 1,
+      });
+
+      MediaLibrary.saveToLibraryAsync(localUri)
+      alert('Saved!');
+    } catch (e) {
+      console.log(e);
+    }
+  } else {
+    try {
+        const dataUrl = await captureRef(imageRef, {
+          format: 'jpg',
+          quality: 0.95,
+          result: 'data-uri',
+        });
+
+        const link = document.createElement('a');
+        link.download = 'sticker-smash.jpeg';
+        link.href = dataUrl;
+        link.click();
+      } catch (e) {
+        console.log(e);
+      }
+  }
   };
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.imageContainer}>
-        <View>
+        <View ref={imageRef} collapsable={false}>
           <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
           {pickedEmoji && <EmojiSticker imageSize={40} stickerSource={pickedEmoji} />}
         </View>
