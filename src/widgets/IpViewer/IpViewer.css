@@ -1,0 +1,61 @@
+.ip-card {
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ip-title {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.ip-result {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.ip-result.is-success {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ip-result.is-error {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+.ip-btn {
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ip-btn:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.ip-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
