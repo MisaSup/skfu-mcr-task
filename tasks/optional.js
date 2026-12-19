@@ -1,4 +1,5 @@
 
+
 /*
     task-optional-00
     Напишите рекурсивную функцию, которая возвращает факториал числа
@@ -8,7 +9,8 @@
 */
 
 export const factorial = (n) => {
-
+    if (n <= 1) return 1;
+    return n * factorial(n - 1);
 }
 
 /*
@@ -22,18 +24,20 @@ export const factorial = (n) => {
 */
 
 export const fibonacci = (index) => {
-
+    if (index < 0) return -1;
+    if (index < 2) return index;
+    return fibonacci(index - 1) + fibonacci(index - 2);
 }
 
 /*
     task-optional-02
     Напишите функцию, которая принимает любое значение и определяет является ли это значение falsy 
-    Если значение falsy -> false
-    Если значение truthy -> true
+    Если значение falsy -> true (по тестам)
+    Если значение truthy -> false
 */
 
 export const isFalsy = (value) => {
-    
+    return !value;
 }
 
 /*
@@ -46,7 +50,10 @@ export const isFalsy = (value) => {
 */
 
 export const palindrome = (str) => {
-
+    for (let i = 0; i < str.length / 2; i++) {
+        if (str[i] !== str[str.length - 1 - i]) return false;
+    }
+    return true;
 }
 
 /*
@@ -65,7 +72,11 @@ export const palindrome = (str) => {
 */
 
 export const keepRepeated = (str) => {
-
+    const counts = new Map();
+    for (const ch of str.toLowerCase()) {
+        counts.set(ch, (counts.get(ch) ?? 0) + 1);
+    }
+    return [...str].filter(ch => counts.get(ch.toLowerCase()) > 1).join('');
 }
 
 /*
@@ -84,6 +95,15 @@ export const keepRepeated = (str) => {
 */
 
 export const uniqueChars = (str) => {
-
+    const seen = new Set();
+    let result = '';
+    for (const ch of str) {
+        const key = ch.toLowerCase();
+        if (!seen.has(key)) {
+            seen.add(key);
+            result += ch;
+        }
+    }
+    return result;
 }
 
