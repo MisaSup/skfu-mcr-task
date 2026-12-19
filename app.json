@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "StickerSmash",
+    "slug": "stickersmash",
+    "scheme": "stickersmash",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#11273a",
+          "image": "./assets/images/splash-icon.png",
+          "imageWidth": 80
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "savePhotosPermission": "Разрешить сохранение снимков в галерею?"
+        }
+      ]
+    ],
+    "icon": "./assets/images/icon.png",
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    }
+  }
+}
