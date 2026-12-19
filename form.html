@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книжный клуб «Переплёт» — Анкета</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-app">
+    <header>
+      <div class="brand">
+        <img src="logo.png" alt="Логотип">
+        <span>Клуб «Переплёт»</span>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="form.html" class="active">Анкета</a>
+        <a href="profile.html">Профиль</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Анкета на вступление</h1>
+      <form class="card" action="profile.html" method="get">
+        <div class="form-group">
+          <label for="fullname">1. Имя и фамилия</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Иван Иванов" required>
+        </div>
+
+        <div class="form-group">
+          <label for="nickname">2. Читательский псевдоним</label>
+          <input type="text" id="nickname" name="nickname" placeholder="Книжный червь">
+        </div>
+
+        <div class="form-group">
+          <label for="email">3. Электронная почта</label>
+          <input type="email" id="email" name="email" placeholder="reader@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">4. Пароль для личного кабинета</label>
+          <input type="password" id="password" name="password" placeholder="Минимум 6 символов" required>
+        </div>
+
+        <div class="form-group">
+          <label for="books-count">5. Сколько книг прочитано за лето?</label>
+          <input type="number" id="books-count" name="books_count" min="0" max="500" value="5">
+        </div>
+
+        <div class="form-group">
+          <label for="birthdate">6. Дата рождения</label>
+          <input type="date" id="birthdate" name="birthdate" required>
+        </div>
+
+        <div class="form-group">
+          <label for="genre">7. Любимый литературный жанр</label>
+          <select id="genre" name="genre">
+            <option value="scifi">Научная фантастика</option>
+            <option value="classic">Классическая проза</option>
+            <option value="detective">Детективы и триллеры</option>
+            <option value="nonfiction">Нон-фикшн и психология</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>8. Удобный формат участия</label>
+          <div class="radio-group">
+            <label><input type="radio" name="format" value="offline" checked> Очно в кофейне</label>
+            <label><input type="radio" name="format" value="online"> Онлайн по видеосвязи</label>
+            <label><input type="radio" name="format" value="hybrid"> Смешанный формат</label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="about">9. Немного о себе и любимая цитата</label>
+          <textarea id="about" name="about" placeholder="Расскажите, какую книгу советуете прочитать каждому..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <div class="checkbox-group">
+            <label><input type="checkbox" name="agree" required> 10. Согласен на обработку персональных данных</label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="submit" class="btn">Отправить анкету</button>
+          <button type="reset" class="btn btn-secondary">Сбросить</button>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Логотип">
+          <span>Клуб «Переплёт»</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Главная</a>
+          <a href="form.html">Анкета</a>
+          <a href="profile.html">Профиль</a>
+        </div>
+      </div>
+      <div>Контакты: bookclub@example.ru • г. Ставрополь, ул. Мира, 1</div>
+    </footer>
+  </div>
+</body>
+</html>

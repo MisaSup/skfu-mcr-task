@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Книжный клуб «Переплёт» — Профиль</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-app">
+    <header>
+      <div class="brand">
+        <img src="logo.png" alt="Логотип">
+        <span>Клуб «Переплёт»</span>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="form.html">Анкета</a>
+        <a href="profile.html" class="active">Профиль</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Профиль участника</h1>
+
+      <div class="card profile-header">
+        <img class="avatar" src="avatar.webp" alt="Фото пользователя">
+        <div>
+          <h2>Иван Иванов</h2>
+          <p>Псевдоним: <strong>Книжный червь</strong></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Данные анкеты</h2>
+        <ul class="info-list">
+          <li><strong>Email:</strong> <span>reader@example.com</span></li>
+          <li><strong>Пароль:</strong> <span>••••••••</span></li>
+          <li><strong>Книг за лето:</strong> <span>12 шт.</span></li>
+          <li><strong>Дата рождения:</strong> <span>15.05.2004</span></li>
+          <li><strong>Любимый жанр:</strong> <span>Научная фантастика</span></li>
+          <li><strong>Формат встреч:</strong> <span>Очно в кофейне</span></li>
+          <li><strong>Согласие на данные:</strong> <span>Подтверждено</span></li>
+        </ul>
+        <div style="margin-top: 12px;">
+          <p><strong>О себе:</strong> Люблю антиутопии и космическую фантастику. Советую каждому прочитать «Солярис».</p>
+        </div>
+      </div>
+
+      <form class="card" action="#" method="post">
+        <h2>Изменение пароля</h2>
+        <div class="form-group">
+          <label for="old-pass">Введите пароль</label>
+          <input type="password" id="old-pass" name="old_pass" placeholder="Текущий пароль" required>
+        </div>
+        <div class="form-group">
+          <label for="new-pass">Введите новый пароль</label>
+          <input type="password" id="new-pass" name="new_pass" placeholder="Новый пароль" required>
+        </div>
+        <div class="form-group">
+          <label for="confirm-pass">Повторите новый пароль</label>
+          <input type="password" id="confirm-pass" name="confirm_pass" placeholder="Повтор нового пароля" required>
+        </div>
+        <button type="submit" class="btn">Сохранить новый пароль</button>
+      </form>
+    </main>
+
+    <footer>
+      <div class="footer-top">
+        <div class="footer-brand">
+          <img src="logo.png" alt="Логотип">
+          <span>Клуб «Переплёт»</span>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Главная</a>
+          <a href="form.html">Анкета</a>
+          <a href="profile.html">Профиль</a>
+        </div>
+      </div>
+      <div>Контакты: bookclub@example.ru • г. Ставрополь, ул. Мира, 1</div>
+    </footer>
+  </div>
+</body>
+</html>
