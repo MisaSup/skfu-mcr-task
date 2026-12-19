@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { View, StyleSheet, Button as RNButton } from 'react-native';
+import { useState, useRef } from 'react';
+import { View, StyleSheet } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
+import { captureRef } from 'react-native-view-shot';
+import * as MediaLibrary from 'expo-media-library';
 import ImageViewer from '../components/image-viewer';
 import Button from '../components/button';
 
@@ -9,6 +11,7 @@ const PlaceholderImage = require('../../assets/images/background-image.png');
 export default function Index() {
   const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
   const [showAppOptions, setShowAppOptions] = useState(false);
+  const imageRef = useRef<View>(null);
 
   const pickImageAsync = async () => {
     const result = await ImagePicker.launchImageLibraryAsync({
@@ -30,18 +33,36 @@ export default function Index() {
     setSelectedImage(undefined);
   };
 
+  const onSaveImageAsync = async () => {
+    try {
+      const { status } = await MediaLibrary.requestPermissionsAsync();
+      if (status !== 'granted') {
+        alert('Permission required to save images');
+        return;
+      }
+
+      const localUri = await captureRef(imageRef, { height: 440, quality: 1 });
+      await MediaLibrary.saveToLibraryAsync(localUri);
+      alert('Saved!');
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   return (
     <View style={styles.container}>
-      <View style={styles.imageContainer}>
+      <View ref={imageRef} collapsable={false} style={styles.imageContainer}>
         <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
       </View>
       <View style={styles.buttonsContainer}>
-        <Button
-          label={selectedImage ? 'Use this photo' : 'Choose a photo'}
-          theme="primary"
-          onPress={selectedImage ? () => setShowAppOptions(true) : pickImageAsync}
-        />
-        <Button label="Reset" onPress={onReset} />
+        {showAppOptions ? (
+          <>
+            <Button label="Reset" onPress={onReset} />
+            <Button label="Save" theme="primary" onPress={onSaveImageAsync} />
+          </>
+        ) : (
+          <Button label="Choose a photo" theme="primary" onPress={pickImageAsync} />
+        )}
       </View>
     </View>
   );
