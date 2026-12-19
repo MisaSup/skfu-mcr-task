@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "FirstExpo",
+    "slug": "firstexpo",
+    "scheme": "firstexpo",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
