@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=430, initial-scale=1">
+  <title>Профиль — Переплёт</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="header__logo" href="index.html">
+      <img src="img/logo.svg" alt="Логотип клуба Переплёт">
+      <span class="header__logo-text">Переплёт</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="index.html">Главная</a>
+      <a class="nav__link" href="form.html">Анкета</a>
+      <a class="nav__link nav__link--active" href="profile.html">Профиль</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a> / Профиль
+    </nav>
+
+    <section class="profile">
+      <div class="profile__cover"></div>
+      <div class="profile__avatar-wrap">
+        <img class="profile__avatar" src="img/avatar.svg" alt="Аватар пользователя">
+        <h1 class="profile__name">Максим Горлов</h1>
+        <p class="profile__role">Участник клуба с 2024 года</p>
+      </div>
+
+      <div class="profile__fields">
+        <div class="field-row">
+          <span class="field-row__label">Прозвище</span>
+          <span class="field-row__value">КнижныйЛис</span>
+        </div>
+        <div class="field-row">
+          <span class="field-row__label">Email</span>
+          <span class="field-row__value">maxim@example.com</span>
+        </div>
+        <div class="field-row">
+          <span class="field-row__label">Возраст</span>
+          <span class="field-row__value">20</span>
+        </div>
+        <div class="field-row">
+          <span class="field-row__label">Дата рождения</span>
+          <span class="field-row__value">14.03.2005</span>
+        </div>
+        <div class="field-row">
+          <span class="field-row__label">Книг за лето</span>
+          <span class="field-row__value">9</span>
+        </div>
+        <div class="field-row">
+          <span class="field-row__label">Любимый жанр</span>
+          <span class="field-row__value">Фэнтези</span>
+        </div>
+        <div class="field-row">
+          <span class="field-row__label">Формат чтения</span>
+          <span class="field-row__value">Бумажная</span>
+        </div>
+        <div class="field-row">
+          <span class="field-row__label">О себе</span>
+          <span class="field-row__value">Читаю по 2 книги в месяц, люблю Толкина и Ле Гуин</span>
+        </div>
+        <div class="field-row" style="display:block;">
+          <span class="field-row__label" style="display:block;margin-bottom:8px;">Интересы</span>
+          <div class="tags">
+            <span class="tag">Встречи</span>
+            <span class="tag">Обмен книгами</span>
+            <span class="tag">Рецензии</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Блок изменения пароля -->
+    <section class="card">
+      <h2 class="card__title">Изменить пароль</h2>
+      <form id="password-form" novalidate>
+        <div class="form__group">
+          <label class="form__label" for="old-password">Введите текущий пароль</label>
+          <input class="form__control" type="password" id="old-password"
+                 name="old_password" placeholder="Текущий пароль" required>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="new-password">Введите новый пароль</label>
+          <input class="form__control" type="password" id="new-password"
+                 name="new_password" placeholder="Минимум 6 символов"
+                 minlength="6" required>
+        </div>
+        <div class="form__group">
+          <label class="form__label" for="new-password-repeat">Повторите новый пароль</label>
+          <input class="form__control" type="password" id="new-password-repeat"
+                 name="new_password_repeat" placeholder="Ещё раз" required>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block">Сохранить пароль</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <img class="footer__logo" src="img/favicon.svg" alt="">
+      <span class="footer__brand">Переплёт</span>
+    </div>
+    <nav class="footer__nav" aria-label="Навигация в футере">
+      <a href="index.html">Главная</a>
+      <a href="form.html">Анкета</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <div class="footer__contacts">
+      <div>Email: <a href="mailto:hello@pereplot.club">hello@pereplot.club</a></div>
+      <div>Telegram: <a href="https://t.me/pereplot_club">@pereplot_club</a></div>
+    </div>
+    <div class="footer__copy">© 2025 Книжный клуб «Переплёт». Учебный проект.</div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

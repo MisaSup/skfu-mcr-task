@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=430, initial-scale=1">
+  <title>Анкета — Переплёт</title>
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="header__logo" href="index.html">
+      <img src="img/logo.svg" alt="Логотип клуба Переплёт">
+      <span class="header__logo-text">Переплёт</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a class="nav__link" href="index.html">Главная</a>
+      <a class="nav__link nav__link--active" href="form.html">Анкета</a>
+      <a class="nav__link" href="profile.html">Профиль</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="index.html">Главная</a> / Анкета
+    </nav>
+    <h1 class="page-title">Анкета участника</h1>
+    <p class="page-subtitle">Заполни поля — и мы подберём тебе книгу по вкусу</p>
+
+    <form id="anketa-form" class="form" novalidate>
+
+      <div class="form__section">
+        <h2 class="form__section-title">Основное</h2>
+
+        <!-- 1. Текстовый — имя -->
+        <div class="form__group">
+          <label class="form__label" for="name">Имя <span class="req">*</span></label>
+          <input class="form__control" type="text" id="name" name="name"
+                 placeholder="Как тебя зовут?" required>
+        </div>
+
+        <!-- 2. Текстовый — прозвище -->
+        <div class="form__group">
+          <label class="form__label" for="nickname">Прозвище в клубе</label>
+          <input class="form__control" type="text" id="nickname" name="nickname"
+                 placeholder="Например, КнижныйЛис">
+        </div>
+
+        <!-- 3. Email -->
+        <div class="form__group">
+          <label class="form__label" for="email">Email <span class="req">*</span></label>
+          <input class="form__control" type="email" id="email" name="email"
+                 placeholder="you@example.com" required>
+        </div>
+
+        <!-- 4. Password -->
+        <div class="form__group">
+          <label class="form__label" for="password">Пароль <span class="req">*</span></label>
+          <input class="form__control" type="password" id="password" name="password"
+                 placeholder="Минимум 6 символов" minlength="6" required>
+        </div>
+
+        <!-- 5. Password повтор -->
+        <div class="form__group">
+          <label class="form__label" for="password-repeat">Повторите пароль <span class="req">*</span></label>
+          <input class="form__control" type="password" id="password-repeat" name="password_repeat"
+                 placeholder="Ещё раз" required>
+        </div>
+
+        <!-- 6. Число — возраст -->
+        <div class="form__group">
+          <label class="form__label" for="age">Возраст</label>
+          <input class="form__control" type="number" id="age" name="age"
+                 min="10" max="120" placeholder="18">
+        </div>
+
+        <!-- 7. Число — книг за лето -->
+        <div class="form__group">
+          <label class="form__label" for="books">Книг прочитано за лето</label>
+          <input class="form__control" type="number" id="books" name="books"
+                 min="0" max="999" placeholder="7">
+        </div>
+
+        <!-- 8. Дата -->
+        <div class="form__group">
+          <label class="form__label" for="birthday">Дата рождения</label>
+          <input class="form__control" type="date" id="birthday" name="birthday">
+        </div>
+      </div>
+
+      <div class="form__section">
+        <h2 class="form__section-title">Предпочтения</h2>
+
+        <!-- 9. Select -->
+        <div class="form__group">
+          <label class="form__label" for="genre">Любимый жанр</label>
+          <select class="form__control" id="genre" name="genre">
+            <option value="">— выбери —</option>
+            <option value="fantasy">Фэнтези</option>
+            <option value="scifi">Научная фантастика</option>
+            <option value="detective">Детектив</option>
+            <option value="classic">Классика</option>
+            <option value="nonfiction">Нон-фикшн</option>
+            <option value="poetry">Поэзия</option>
+          </select>
+        </div>
+
+        <!-- 10. Radio -->
+        <div class="form__group">
+          <span class="form__label">Формат чтения <span class="req">*</span></span>
+          <div class="form__options">
+            <label class="form__option">
+              <input type="radio" name="format" value="paper" required> Бумажная
+            </label>
+            <label class="form__option">
+              <input type="radio" name="format" value="ebook"> Электронная
+            </label>
+            <label class="form__option">
+              <input type="radio" name="format" value="audio"> Аудио
+            </label>
+          </div>
+        </div>
+
+        <!-- 11. Checkbox -->
+        <div class="form__group">
+          <span class="form__label">Что тебе интересно?</span>
+          <div class="form__options">
+            <label class="form__option">
+              <input type="checkbox" name="interests" value="meetups"> Встречи
+            </label>
+            <label class="form__option">
+              <input type="checkbox" name="interests" value="swap"> Обмен книгами
+            </label>
+            <label class="form__option">
+              <input type="checkbox" name="interests" value="reviews"> Писать рецензии
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="form__section">
+        <h2 class="form__section-title">О себе</h2>
+
+        <!-- 12. Textarea -->
+        <div class="form__group">
+          <label class="form__label" for="about">Немного о себе</label>
+          <textarea class="form__control" id="about" name="about"
+                    placeholder="Любимая книга, книжный мем, несмешной анекдот..."></textarea>
+        </div>
+
+        <!-- 13. Checkbox — согласие -->
+        <div class="form__group">
+          <label class="form__option">
+            <input type="checkbox" id="agree" name="agree" required>
+            Согласен на обработку персональных данных <span class="req">*</span>
+          </label>
+          <p class="form__hint">* — обязательные поля</p>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn--primary">Отправить</button>
+        <button type="reset" class="btn btn--secondary">Очистить</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__top">
+      <img class="footer__logo" src="img/favicon.svg" alt="">
+      <span class="footer__brand">Переплёт</span>
+    </div>
+    <nav class="footer__nav" aria-label="Навигация в футере">
+      <a href="index.html">Главная</a>
+      <a href="form.html">Анкета</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <div class="footer__contacts">
+      <div>Email: <a href="mailto:hello@pereplot.club">hello@pereplot.club</a></div>
+      <div>Telegram: <a href="https://t.me/pereplot_club">@pereplot_club</a></div>
+    </div>
+    <div class="footer__copy">© 2025 Книжный клуб «Переплёт». Учебный проект.</div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
