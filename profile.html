@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клуб читателей — Профиль</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-screen">
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <img src="logo.svg" alt="Логотип клуба" class="brand-logo" />
+        <span class="brand-name">BookClub</span>
+      </a>
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="profile.html" class="nav-link active">Профиль</a>
+        <a href="form.html" class="nav-link">Анкета</a>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section class="card profile-head">
+        <div class="avatar">ТР</div>
+        <div>
+          <h1>Роман Тарасов</h1>
+          <p class="muted">Никнейм: @tarasovrn • Участник клуба</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Данные анкеты</h2>
+        <dl class="profile-list">
+          <div class="profile-row">
+            <dt>Дата рождения</dt>
+            <dd>14.05.2005</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Любимый жанр</dt>
+            <dd>Научная фантастика и IT</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Прочитано за лето</dt>
+            <dd>12 книг</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Формат встреч</dt>
+            <dd>Очно по выходным</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Любимое слово (EN)</dt>
+            <dd>Serendipity</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2>О себе</h2>
+        <p class="lead">
+          Изучаю веб-разработку и JavaScript, люблю антиутопии и технические книги.
+          Ищу компанию для обсуждения прочитанного и совместных пет-проектов.
+        </p>
+        <a href="form.html" class="btn btn-primary full-width">Создать свою анкету</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <img src="logo.svg" alt="Логотип клуба" class="brand-logo small" />
+          <span class="brand-name">BookClub</span>
+        </a>
+        <div class="footer-links">
+          <a href="index.html">Главная</a>
+          <a href="profile.html">Профиль</a>
+          <a href="form.html">Анкета</a>
+        </div>
+      </div>
+      <p class="footer-contacts">Контакты: club@example.ru • +7 (900) 123-45-67</p>
+    </footer>
+  </div>
+</body>
+</html>

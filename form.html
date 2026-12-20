@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Клуб читателей — Форма анкеты</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-screen">
+    <header class="site-header">
+      <a href="index.html" class="brand">
+        <img src="logo.svg" alt="Логотип клуба" class="brand-logo" />
+        <span class="brand-name">BookClub</span>
+      </a>
+      <nav class="main-nav" aria-label="Навигация">
+        <a href="index.html" class="nav-link">Главная</a>
+        <a href="profile.html" class="nav-link">Профиль</a>
+        <a href="form.html" class="nav-link active">Анкета</a>
+      </nav>
+    </header>
+
+    <main class="page-content">
+      <section class="card">
+        <h1>Заполнение анкеты</h1>
+        <p class="muted">Заполните все поля, чтобы вступить в клуб.</p>
+
+        <form action="profile.html" method="get" class="survey-form">
+          <!-- 1. Обычный текстовый (Имя) -->
+          <div class="form-group">
+            <label for="fullname">1. Имя и фамилия</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Например, Иван Иванов" required />
+          </div>
+
+          <!-- 2. Обычный текстовый (Любимое слово на английском) -->
+          <div class="form-group">
+            <label for="fav-word">2. Любимое слово на английском</label>
+            <input type="text" id="fav-word" name="fav_word" placeholder="Например, Adventure" required />
+          </div>
+
+          <!-- 3. Email -->
+          <div class="form-group">
+            <label for="email">3. Электронная почта (Email)</label>
+            <input type="email" id="email" name="email" placeholder="user@example.ru" required />
+          </div>
+
+          <!-- 4. Пароль -->
+          <div class="form-group">
+            <label for="password">4. Пароль для личного кабинета</label>
+            <input type="password" id="password" name="password" placeholder="Минимум 6 символов" minlength="6" required />
+          </div>
+
+          <!-- 5. Число -->
+          <div class="form-group">
+            <label for="books-count">5. Сколько книг прочитали за лето?</label>
+            <input type="number" id="books-count" name="books_count" min="0" max="200" placeholder="0" required />
+          </div>
+
+          <!-- 6. Дата -->
+          <div class="form-group">
+            <label for="birthdate">6. Дата рождения</label>
+            <input type="date" id="birthdate" name="birthdate" required />
+          </div>
+
+          <!-- 7. Select (список) -->
+          <div class="form-group">
+            <label for="genre">7. Любимый литературный жанр</label>
+            <select id="genre" name="genre" required>
+              <option value="" disabled selected>Выберите жанр из списка</option>
+              <option value="scifi">Научная фантастика</option>
+              <option value="fantasy">Фэнтези</option>
+              <option value="detective">Детектив и триллер</option>
+              <option value="nonfiction">Нон-фикшн и IT</option>
+              <option value="classic">Классическая литература</option>
+            </select>
+          </div>
+
+          <!-- 8. Radio кнопки (3 варианта на выбор) -->
+          <fieldset class="form-group radio-group">
+            <legend>8. Удобный формат встреч</legend>
+            <label class="choice-label">
+              <input type="radio" name="format" value="offline" checked />
+              <span>Очно в кофейне / библиотеке</span>
+            </label>
+            <label class="choice-label">
+              <input type="radio" name="format" value="online" />
+              <span>Онлайн в видеочате</span>
+            </label>
+            <label class="choice-label">
+              <input type="radio" name="format" value="hybrid" />
+              <span>Смешанный формат</span>
+            </label>
+          </fieldset>
+
+          <!-- 9. Textarea -->
+          <div class="form-group">
+            <label for="about">9. Немного о себе (или любимый анекдот)</label>
+            <textarea id="about" name="about" rows="3" placeholder="Напишите пару предложений..."></textarea>
+          </div>
+
+          <!-- 10. Checkbox -->
+          <div class="form-group">
+            <label class="choice-label">
+              <input type="checkbox" name="agree" required />
+              <span>10. Согласен на обработку персональных данных</span>
+            </label>
+          </div>
+
+          <!-- 11 и 12. Кнопки submit и reset -->
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Отправить анкету</button>
+            <button type="reset" class="btn btn-secondary">Сбросить</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <img src="logo.svg" alt="Логотип клуба" class="brand-logo small" />
+          <span class="brand-name">BookClub</span>
+        </a>
+        <div class="footer-links">
+          <a href="index.html">Главная</a>
+          <a href="profile.html">Профиль</a>
+          <a href="form.html">Анкета</a>
+        </div>
+      </div>
+      <p class="footer-contacts">Контакты: club@example.ru • +7 (900) 123-45-67</p>
+    </footer>
+  </div>
+</body>
+</html>
