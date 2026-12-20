@@ -1,0 +1,5 @@
+
+> kgu-fcr-task-ts@1.0.0 typecheck
+> tsc --noEmit
+
+tasks/exercise-2.ts(35,52): error TS1109: Expression expected.
