@@ -32,7 +32,7 @@ interface Admin {
 
 export type Person = User | Admin;
 
-export const persons: Person[] = /* <- Person[] */ = [
+export const persons: Person[] /* <- Person[] */ = [
     {
         name: 'Max Mustermann',
         age: 25,
@@ -54,9 +54,9 @@ export const persons: Person[] = /* <- Person[] */ = [
         role: 'World saver'
     }
 ];
-
 export function logPerson(person: Person) {
-    console.log(` - ${user.name}, ${user.age}`);
+    console.log(` - ${person.name}, ${person.age}`);
+}
 }
 
 persons.forEach(logPerson);
