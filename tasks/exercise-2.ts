@@ -57,7 +57,7 @@ export const persons: Person[] /* <- Person[] */ = [
 export function logPerson(person: Person) {
     console.log(` - ${person.name}, ${person.age}`);
 }
-}
+
 
 persons.forEach(logPerson);
 
