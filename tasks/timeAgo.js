@@ -1,23 +1,34 @@
-/*
-    task-timeAgo
-    Напишите функцию formatTimeAgo(date), которая принимает Date (или timestamp)
-    и возвращает "человеческое" описание времени относительно текущего момента.
-
-    Правила:
-    - меньше 1 минуты      -> "just now"
-    - меньше 1 часа        -> "N minutes ago"  (например "5 minutes ago", "1 minute ago")
-    - меньше 24 часов      -> "N hours ago"    (например "3 hours ago", "1 hour ago")
-    - меньше 2 суток       -> "yesterday"
-    - меньше 7 суток       -> "N days ago"     (например "3 days ago")
-    - 7 суток и больше     -> "DD.MM.YYYY"     (например "12.10.2023")
-
-    Подсказки:
-    - разницу удобно считать в миллисекундах: Date.now() - date.getTime()
-    - переведите миллисекунды в минуты/часы/дни и возьмите Math.floor
-    - не забудьте про склонение: "1 minute ago", но "2 minutes ago"
-    - для формата DD.MM.YYYY пригодятся getDate(), getMonth(), getFullYear()
-*/
-
 export const formatTimeAgo = (date) => {
+    const d = date instanceof Date ? date : new Date(date);
+    const diffMs = Date.now() - d.getTime();
 
-}
+    const seconds = Math.floor(diffMs / 1000);
+    if (seconds < 60) {
+        return 'just now';
+    }
+
+    const minutes = Math.floor(seconds / 60);
+    if (minutes < 60) {
+        return minutes === 1 ? '1 minute ago' : `${minutes} minutes ago`;
+    }
+
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24) {
+        return hours === 1 ? '1 hour ago' : `${hours} hours ago`;
+    }
+
+    const days = Math.floor(hours / 24);
+    if (days < 2) {
+        return 'yesterday';
+    }
+
+    if (days < 7) {
+        return `${days} days ago`;
+    }
+
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+
+    return `${day}.${month}.${year}`;
+};
