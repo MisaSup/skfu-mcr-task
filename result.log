@@ -2,4 +2,4 @@
 > kgu-fcr-task-ts@1.0.0 typecheck
 > tsc --noEmit
 
-tasks/exercise-2.ts(35,52): error TS1109: Expression expected.
+tasks/exercise-2.ts(60,1): error TS1128: Declaration or statement expected.
