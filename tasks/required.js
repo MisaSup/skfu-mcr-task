@@ -1,4 +1,3 @@
-
 /*
     task-00
     Создайте функцию, которая возвращает строку "Hello, World!"
@@ -8,7 +7,9 @@
 */
 
 export const helloWorld = () => {
-
+    const str = "Hello, World!";
+    console.log(str);
+    return str;
 }
 
 /*
@@ -17,7 +18,7 @@ export const helloWorld = () => {
 */
 
 export const getString = (str) => {
-
+    return str;
 }
 
 /*
@@ -30,23 +31,24 @@ export const getString = (str) => {
 */
 
 export const getLength = (arr) => {
-
+    return arr.length;
 }
 
 export const getFirst = (arr) => {
-
+    return arr[0];
 }
 
 export const getLast = (arr) => {
-
+    return arr[arr.length - 1];
 }
 
 export const pushElement = (arr, elem) => {
-
+    arr.push(elem);
+    return arr;
 }
 
 export const popElement = (arr) => {
-
+    return arr.pop();
 }
 
 /*
@@ -65,7 +67,8 @@ export const popElement = (arr) => {
 */
 
 export const getAnimalDescription = (obj) => {
-
+    const { animal, legs, color } = obj;
+    return `The ${color} ${animal} has ${legs} legs`;
 }
 
 /*
@@ -73,11 +76,11 @@ export const getAnimalDescription = (obj) => {
 */
 
 export const getObjKeys = (obj) => {
-
+    return Object.keys(obj);
 }
 
 export const getObjValues = (obj) => {
-
+    return Object.values(obj);
 }
 
 /*
@@ -88,7 +91,7 @@ export const getObjValues = (obj) => {
 */
 
 export const patchObj = (obj, updates) => {
-
+    return { ...obj, ...updates };
 }
 
 /*
@@ -98,7 +101,7 @@ export const patchObj = (obj, updates) => {
 */
 
 export const deleteItem = (arr, item) => {
-
+    return arr.filter((el) => el !== item);
 }
 
 /*
@@ -106,7 +109,7 @@ export const deleteItem = (arr, item) => {
 */
 
 export const multiplyByTwo = (arr) => {
-
+    return arr.map((num) => num * 2);
 }
 
 /*
@@ -121,7 +124,21 @@ export const multiplyByTwo = (arr) => {
 */
 
 export const getAssessments = (arr) => {
+    const result = { 5: 0, 4: 0, 3: 0, 2: 0 };
 
+    for (const score of arr) {
+        if (score === 10) {
+            result[5]++;
+        } else if (score >= 8) {
+            result[4]++;
+        } else if (score >= 5) {
+            result[3]++;
+        } else {
+            result[2]++;
+        }
+    }
+
+    return result;
 }
 
 /*
@@ -132,11 +149,11 @@ export const getAssessments = (arr) => {
 */
 
 export const hasBoolean = (arr) => {
-
+    return arr.some((el) => typeof el === 'boolean');
 }
 
 export const isStringArray = (arr) => {
-
+    return arr.length > 0 && arr.every((el) => typeof el === 'string');
 }
 
 /*
@@ -149,8 +166,16 @@ export const isStringArray = (arr) => {
 */
 
 export const return2007 = (str) => {
+    const emo = str
+        .split('')
+        .map((char, index) => {
+            let current = char;
+            if (current === 'В' || current === 'в') {
+                current = 'ф';
+            }
+            return index % 2 === 0 ? current.toUpperCase() : current.toLowerCase();
+        })
+        .join('');
 
+    return `${emo}:*`;
 }
-
-
-
