@@ -6,10 +6,14 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         tabBarActiveTintColor: '#ffd33d',
-        headerStyle: { backgroundColor: '#25292e' },
+        headerStyle: {
+          backgroundColor: '#25292e',
+        },
         headerShadowVisible: false,
         headerTintColor: '#fff',
-        tabBarStyle: { backgroundColor: '#25292e' },
+        tabBarStyle: {
+          backgroundColor: '#25292e',
+        },
       }}
     >
       <Tabs.Screen
@@ -17,6 +21,7 @@ export default function TabLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, focused }) => (
+            // @ts-ignore
             <Ionicons name={focused ? 'home-sharp' : 'home-outline'} color={color} size={24} />
           ),
         }}
@@ -26,6 +31,7 @@ export default function TabLayout() {
         options={{
           title: 'About',
           tabBarIcon: ({ color, focused }) => (
+            // @ts-ignore
             <Ionicons name={focused ? 'information-circle' : 'information-circle-outline'} color={color} size={24} />
           ),
         }}
