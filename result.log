@@ -1,0 +1,39 @@
+
+> skfu-mcr-task@1.0.0 test:required
+> node --test ./__test__/required.test.js
+
+Hello, World!
+✔ task-00 helloWorld (1.8941ms)
+✔ task-01 getString (0.4137ms)
+▶ task-02 getLength, getFirst, getLast, pushElement, popElement
+  ✔ getLength (0.2626ms)
+  ✔ getFirst (0.1789ms)
+  ✔ getLast (0.131ms)
+  ✔ pushElement (1.0676ms)
+  ✔ popElement (0.2573ms)
+✔ task-02 getLength, getFirst, getLast, pushElement, popElement (3.2067ms)
+✔ task-03 getAnimalDescription (0.5353ms)
+▶ task-04 getObjKeys, getObjValues
+  ✔ getObjKeys (0.3498ms)
+  ✔ getObjValues (0.2422ms)
+✔ task-04 getObjKeys, getObjValues (1.234ms)
+✔ task-05 patchObj (0.444ms)
+▶ task-06 deleteItem
+  ✔ delete non existing item (0.2061ms)
+  ✔ delete existing item (0.278ms)
+✔ task-06 deleteItem (1.0089ms)
+✔ task-07 multiplyByTwo (0.2622ms)
+✔ task-08 getAssessments (0.3243ms)
+▶ task-09 hasBoolean, isStringArray
+  ✔ hasBoolean (1.2602ms)
+  ✔ isStringArray (0.2702ms)
+✔ task-09 hasBoolean, isStringArray (1.9576ms)
+✔ task-10 return2007 (0.3208ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.386
