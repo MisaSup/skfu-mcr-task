@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { Platform, View, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
-import { usePermissions } from 'expo-media-library';
+import { Asset, usePermissions } from 'expo-media-library';
+import { captureRef } from 'react-native-view-shot';
 import type { ImageSource } from 'expo-image';
 
 import Button from '@/components/button';
@@ -57,7 +58,19 @@ export default function Index() {
   };
 
   const onSaveImageAsync = async () => {
-    // we will implement this later
+    if (Platform.OS !== 'web') {
+      try {
+        const localUri = await captureRef(imageRef, {
+          height: 440,
+          quality: 1,
+        });
+
+        await Asset.create(localUri);
+        alert('Saved!');
+      } catch (e) {
+        console.log(e);
+      }
+    }
   };
 
   return (
