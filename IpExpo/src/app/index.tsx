@@ -1,17 +1,37 @@
-import { Text, View, StyleSheet } from "react-native";
+import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import IpViewer from '@/components/IpViewer';
 
 export default function Index() {
   return (
-    <View style={styles.container}>
-      <Text>Edit src/app/index.tsx to edit this screen.</Text>
-    </View>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.container}>
+        <Text style={styles.title}>Мой IP</Text>
+        <IpViewer />
+      </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+    backgroundColor: '#0f172a',
+  },
   container: {
     flex: 1,
-    alignItems: "center",
-    justifyContent: "center",
+    width: '100%',
+    maxWidth: 480,
+    alignSelf: 'center',
+    gap: 16,
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+  },
+  title: {
+    color: '#f8fafc',
+    fontSize: 20,
+    fontWeight: '600',
+    textAlign: 'center',
   },
 });
