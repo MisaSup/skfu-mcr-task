@@ -1,0 +1,35 @@
+﻿Hello, World!
+[32mтЬФ task-00 helloWorld [90m(0.6474ms)[39m[39m
+[32mтЬФ task-01 getString [90m(0.1122ms)[39m[39m
+тЦ╢ task-02 getLength, getFirst, getLast, pushElement, popElement
+  [32mтЬФ getLength [90m(0.0702ms)[39m[39m
+  [32mтЬФ getFirst [90m(0.0634ms)[39m[39m
+  [32mтЬФ getLast [90m(0.6112ms)[39m[39m
+  [32mтЬФ pushElement [90m(0.4508ms)[39m[39m
+  [32mтЬФ popElement [90m(0.0745ms)[39m[39m
+[32mтЬФ task-02 getLength, getFirst, getLast, pushElement, popElement [90m(1.7428ms)[39m[39m
+[32mтЬФ task-03 getAnimalDescription [90m(0.1458ms)[39m[39m
+тЦ╢ task-04 getObjKeys, getObjValues
+  [32mтЬФ getObjKeys [90m(0.0918ms)[39m[39m
+  [32mтЬФ getObjValues [90m(0.0668ms)[39m[39m
+[32mтЬФ task-04 getObjKeys, getObjValues [90m(0.3954ms)[39m[39m
+[32mтЬФ task-05 patchObj [90m(0.1473ms)[39m[39m
+тЦ╢ task-06 deleteItem
+  [32mтЬФ delete non existing item [90m(0.0647ms)[39m[39m
+  [32mтЬФ delete existing item [90m(0.1096ms)[39m[39m
+[32mтЬФ task-06 deleteItem [90m(0.3574ms)[39m[39m
+[32mтЬФ task-07 multiplyByTwo [90m(0.1012ms)[39m[39m
+[32mтЬФ task-08 getAssessments [90m(0.1179ms)[39m[39m
+тЦ╢ task-09 hasBoolean, isStringArray
+  [32mтЬФ hasBoolean [90m(0.0847ms)[39m[39m
+  [32mтЬФ isStringArray [90m(0.0515ms)[39m[39m
+[32mтЬФ task-09 hasBoolean, isStringArray [90m(0.2944ms)[39m[39m
+[32mтЬФ task-10 return2007 [90m(0.1172ms)[39m[39m
+[34mтД╣ tests 22[39m
+[34mтД╣ suites 0[39m
+[34mтД╣ pass 22[39m
+[34mтД╣ fail 0[39m
+[34mтД╣ cancelled 0[39m
+[34mтД╣ skipped 0[39m
+[34mтД╣ todo 0[39m
+[34mтД╣ duration_ms 59.8071[39m
