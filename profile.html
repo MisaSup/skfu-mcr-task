@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=430, initial-scale=1.0">
+  <title>Профиль пилота — ENDURO RUSH</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mobile-wrapper">
+    <!-- Хедер -->
+    <header>
+      <a href="index.html" class="brand">
+        <img src="favicon.ico" alt="Логотип ENDURO RUSH">
+        <div class="brand-title">ENDURO <span>RUSH</span></div>
+      </a>
+      <div class="header-badge">Пилот #108</div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+      <!-- Фото и шапка профиля -->
+      <div class="profile-header">
+        <div>
+          <h1 id="profileName" style="margin-bottom:4px;">Иван Грязев</h1>
+          <p style="margin-bottom:4px; color:#ff8533; font-weight:600;">Никнейм: <span id="profileNick">MudRider_X</span></p>
+          <p style="margin:0; font-size:12px;">Статус: <strong style="color:#4caf50;">Заявка подтверждена</strong></p>
+        </div>
+      </div>
+
+      <!-- Данные анкеты (все те же поля, что и в форме) -->
+      <div class="card">
+        <h2>📋 Данные анкеты</h2>
+        <div class="profile-info-list">
+          <div class="info-row">
+            <span class="label">1. Имя и Фамилия</span>
+            <span class="value" id="pFullname">Иван Грязев</span>
+          </div>
+          <div class="info-row">
+            <span class="label">2. Ник / слово (EN)</span>
+            <span class="value" id="pNickname">MudRider_X</span>
+          </div>
+          <div class="info-row">
+            <span class="label">3. Email</span>
+            <span class="value" id="pEmail">rider@enduro.ru</span>
+          </div>
+          <div class="info-row">
+            <span class="label">4. Пароль</span>
+            <span class="value" id="pPassword">••••••••</span>
+          </div>
+          <div class="info-row">
+            <span class="label">5. Возраст</span>
+            <span class="value" id="pAge">27 лет</span>
+          </div>
+          <div class="info-row">
+            <span class="label">6. Счастливое число / Объем</span>
+            <span class="value" id="pLucky">300 см³</span>
+          </div>
+          <div class="info-row">
+            <span class="label">7. Дата рождения</span>
+            <span class="value" id="pBirthdate">1998-05-15</span>
+          </div>
+          <div class="info-row">
+            <span class="label">8. Класс / Мотоцикл</span>
+            <span class="value" id="pBike">KTM 300 EXC (Hard Enduro)</span>
+          </div>
+          <div class="info-row">
+            <span class="label">9. Опыт</span>
+            <span class="value" id="pExp">Любитель</span>
+          </div>
+          <div class="info-row">
+            <span class="label">10. Согласие на обработку</span>
+            <span class="value" id="pAgree">Да</span>
+          </div>
+          <div class="info-row" style="border-bottom:none; padding-bottom:0;">
+            <span class="label">11. О себе</span>
+            <span class="value" id="pAbout">Грязь — это не грязь, это защита от царапин!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Блок с изменением пароля -->
+      <div class="card">
+        <h2>🔒 Изменение пароля</h2>
+        <form id="passwordForm">
+          <div class="form-group">
+            <label for="oldPass">Введите текущий пароль</label>
+            <input type="password" id="oldPass" placeholder="Текущий пароль" required>
+          </div>
+          <div class="form-group">
+            <label for="newPass">Введите новый пароль</label>
+            <input type="password" id="newPass" placeholder="Новый пароль" required>
+          </div>
+          <div class="form-group">
+            <label for="repeatPass">Повторите новый пароль</label>
+            <input type="password" id="repeatPass" placeholder="Повторите новый пароль" required>
+          </div>
+          <button type="submit" class="btn">Сохранить пароль</button>
+          <p id="passMsg" style="margin-top:10px; text-align:center; color:#4caf50; font-weight:600; display:none;"></p>
+        </form>
+      </div>
+    </main>
+    <!-- Навигация -->
+    <nav class="bottom-nav">
+      <a href="index.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        Главная
+      </a>
+      <a href="form.html" class="nav-item">
+        <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+        Анкета
+      </a>
+      <a href="profile.html" class="nav-item active">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+        Профиль
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    // Подстановка данных из формы, если они были сохранены
+    document.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('enduroProfile');
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          if (data.fullname) {
+            document.getElementById('profileName').textContent = data.fullname;
+            document.getElementById('pFullname').textContent = data.fullname;
+          }
+          if (data.nickname) {
+            document.getElementById('profileNick').textContent = data.nickname;
+            document.getElementById('pNickname').textContent = data.nickname;
+          }
+          if (data.email) document.getElementById('pEmail').textContent = data.email;
+          if (data.password) document.getElementById('pPassword').textContent = data.password;
+          if (data.age) document.getElementById('pAge').textContent = data.age + ' лет';
+          if (data.lucky_cc) document.getElementById('pLucky').textContent = data.lucky_cc + ' см³';
+          if (data.birthdate) document.getElementById('pBirthdate').textContent = data.birthdate;
+          if (data.bike_class) document.getElementById('pBike').textContent = data.bike_class;
+          if (data.experience) document.getElementById('pExp').textContent = data.experience;
+          if (data.agree) document.getElementById('pAgree').textContent = data.agree;
+          if (data.about) document.getElementById('pAbout').textContent = data.about;
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    });
+
+    // Обработка смены пароля
+    document.getElementById('passwordForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const newPass = document.getElementById('newPass').value;
+      const repeatPass = document.getElementById('repeatPass').value;
+      const msg = document.getElementById('passMsg');
+
+      if (newPass !== repeatPass) {
+        msg.style.color = '#ff5252';
+        msg.textContent = 'Ошибка: новые пароли не совпадают!';
+        msg.style.display = 'block';
+        return;
+      }
+
+      msg.style.color = '#4caf50';
+      msg.textContent = 'Пароль успешно изменён!';
+      msg.style.display = 'block';
+      document.getElementById('pPassword').textContent = '•••••••• (обновлён)';
+      this.reset();
+    });
+  </script>
+</body>
+</html>
