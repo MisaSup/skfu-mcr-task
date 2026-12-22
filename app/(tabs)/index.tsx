@@ -1,20 +1,34 @@
-import { View, Text, StyleSheet } from "react-native";
-export default function Welcome() {
+import { ScrollView, Text, View } from "react-native";
+import { useState } from "react";
+import Action from "../../components/Action";
+import Preview from "../../components/Preview";
+export default function Home() {
+  const [ready, setReady] = useState(false);
   return (
-    <View style={styles.screen}>
-      <Text style={styles.tag}>СКФУ • ПМИ-б-о-25-1</Text>
-      <Text style={styles.name}>StickerSmash</Text>
-      <Text>Мой первый экран в Expo</Text>
-    </View>
+    <ScrollView
+      contentContainerStyle={{ alignItems: "center", padding: 20, gap: 16 }}
+    >
+      <Text style={{ color: "#006b75", fontSize: 20, fontWeight: "bold" }}>
+        Моя открытка
+      </Text>
+      <View
+        style={{
+          width: "100%",
+          maxWidth: 320,
+          aspectRatio: 1,
+          borderRadius: 24,
+          overflow: "hidden",
+        }}
+      >
+        <Preview />
+      </View>
+      <Action label="Выбрать фото" onPress={() => setReady(false)} />
+      <Action label="Использовать фото" onPress={() => setReady(true)} />
+      <Text>
+        {ready
+          ? "Выбран пример с корги"
+          : "Выбор из галереи доступен на следующем этапе"}
+      </Text>
+    </ScrollView>
   );
 }
-const styles = StyleSheet.create({
-  screen: {
-    flex: 1,
-    padding: 30,
-    justifyContent: "center",
-    backgroundColor: "#edf6fc",
-  },
-  tag: { color: "#00577b", fontWeight: "bold" },
-  name: { fontSize: 34, marginVertical: 14, fontWeight: "800" },
-});
