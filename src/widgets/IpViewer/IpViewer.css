@@ -1,0 +1,27 @@
+main {
+  text-align: center;
+  background: #242d3e;
+  border-radius: 24px;
+  padding: 32px;
+  width: min(70vw, 340px);
+}
+button {
+  background: #c7fc63;
+  border: none;
+  padding: 16px;
+  border-radius: 12px;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+}
+output {
+  display: block;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+.error {
+  color: #ffbcb2;
+}
