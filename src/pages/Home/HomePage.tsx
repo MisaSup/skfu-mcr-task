@@ -7,17 +7,17 @@ import TeamsSection from "./TeamsSection/TeamsSection.js";
 import type { Component } from "../../shared/lib/components/types.js";
 
 const HomePage: Component = () => {
-    return `
-        ${Header({})}
-        ${Navigation({})}
-        ${MainContent({
-            children: [
-                ProfileSection,
-                TeamsSection,
-            ]
-        })}
-        ${Footer({})}
-    `;
+  return (
+    <>
+      <Header />
+      <Navigation />
+      <MainContent>
+        <ProfileSection />
+        <TeamsSection />
+      </MainContent>
+      <Footer />
+    </>
+  );
 };
 
 export default HomePage;

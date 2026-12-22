@@ -1,3 +1,1 @@
-export type Component<P = object> = (
-  props: P & { children?: Component[] },
-) => string;
+import type {FC,PropsWithChildren} from 'react';export type Component<P=object> = FC<PropsWithChildren<P>>
