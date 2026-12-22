@@ -1,0 +1,22 @@
+output {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.failed {
+  color: #ad2814;
+}
+button {
+  width: 100%;
+  padding: 16px;
+  background: #006b75;
+  color: white;
+  font: inherit;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+}
