@@ -1,0 +1,22 @@
+body {
+  background: #e4f3f6;
+  color: #193042;
+  font: 18px system-ui;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  margin: 0;
+}
+main {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  width: min(74vw, 360px);
+}
+small {
+  letter-spacing: 2px;
+  color: #006b75;
+}
+h1 {
+  margin: 0.4em 0;
+}

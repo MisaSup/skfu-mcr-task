@@ -1,0 +1,12 @@
+.loader {
+  width: 24px;
+  height: 24px;
+  border: 4px dotted #006b75;
+  border-radius: 50%;
+  animation: turn 1s linear infinite;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
