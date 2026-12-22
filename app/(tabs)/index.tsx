@@ -1,21 +1,36 @@
-import { View, Text } from "react-native";
-export default function Home() {
+import { View, ScrollView, Text, StyleSheet } from "react-native";
+import { useState } from "react";
+import Action from "../../components/Action";
+import Preview from "../../components/Preview";
+export default function Editor() {
+  const [message, setMessage] = useState("");
   return (
-    <View
-      style={{
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#172235",
-      }}
+    <ScrollView
+      style={{ backgroundColor: "#25292e" }}
+      contentContainerStyle={styles.page}
     >
-      <Text style={{ color: "#ccff67", fontSize: 28, fontWeight: "bold" }}>
-        {" "}
-        StickerSmash{" "}
-      </Text>
-      <Text style={{ color: "white", marginTop: 16 }}>
-        Владислав Кузьминов · ПМИ-б-о-25-1
-      </Text>
-    </View>
+      <View style={styles.frame}>
+        <Preview />
+      </View>
+      <Action
+        label="Выбрать фото"
+        onPress={() => setMessage("Выбор фото появится на следующем этапе")}
+      />
+      <Action
+        label="Использовать фото"
+        onPress={() => setMessage("Фото выбрано")}
+      />
+      <Text style={{ color: "white" }}>{message}</Text>
+    </ScrollView>
   );
 }
+const styles = StyleSheet.create({
+  page: { alignItems: "center", gap: 16, padding: 16 },
+  frame: {
+    width: "100%",
+    maxWidth: 320,
+    aspectRatio: 3 / 4,
+    borderRadius: 18,
+    overflow: "hidden",
+  },
+});
