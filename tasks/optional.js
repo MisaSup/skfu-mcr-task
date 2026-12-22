@@ -1,4 +1,3 @@
-
 /*
     task-optional-00
     Напишите рекурсивную функцию, которая возвращает факториал числа
@@ -8,8 +7,9 @@
 */
 
 export const factorial = (n) => {
-
-}
+  if (n < 2) return 1;
+  return factorial(n - 1) * n;
+};
 
 /*
     task-optional-01
@@ -22,8 +22,10 @@ export const factorial = (n) => {
 */
 
 export const fibonacci = (index) => {
-
-}
+  if (index < 0) return -1;
+  if (index === 0 || index === 1) return index;
+  return fibonacci(index - 2) + fibonacci(index - 1);
+};
 
 /*
     task-optional-02
@@ -33,8 +35,8 @@ export const fibonacci = (index) => {
 */
 
 export const isFalsy = (value) => {
-    
-}
+  return !value;
+};
 
 /*
     task-optional-03
@@ -46,8 +48,11 @@ export const isFalsy = (value) => {
 */
 
 export const palindrome = (str) => {
-
-}
+  for (let i = 0; i < str.length / 2; i++) {
+    if (str[i] !== str[str.length - i - 1]) return false;
+  }
+  return true;
+};
 
 /*
     task-optional-04
@@ -65,8 +70,14 @@ export const palindrome = (str) => {
 */
 
 export const keepRepeated = (str) => {
-
-}
+  const repeats = new Map();
+  for (const char of str.toLowerCase()) {
+    repeats.set(char, repeats.has(char));
+  }
+  return Array.from(str)
+    .filter((char) => repeats.get(char.toLowerCase()))
+    .join("");
+};
 
 /*
     task-optional-05
@@ -84,6 +95,13 @@ export const keepRepeated = (str) => {
 */
 
 export const uniqueChars = (str) => {
-
-}
-
+  const used = new Set();
+  return Array.from(str)
+    .filter((c) => {
+      const key = c.toLowerCase();
+      if (used.has(key)) return false;
+      used.add(key);
+      return true;
+    })
+    .join("");
+};
