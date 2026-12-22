@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "StickerSmash",
+    "slug": "stickersmash",
+    "scheme": "stickersmash",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
