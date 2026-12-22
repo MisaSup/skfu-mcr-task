@@ -1,4 +1,5 @@
-import {useRef} from 'react';import {save} from '../../components/save';
+import { useRef } from "react";
+import { save } from "../../components/save";
 import Sheet from "../../components/Sheet";
 import Sticker from "../../components/Sticker";
 import * as Picker from "expo-image-picker";
@@ -7,9 +8,17 @@ import { useState } from "react";
 import Action from "../../components/Action";
 import Preview from "../../components/Preview";
 export default function Editor() {
-const frame=useRef<View>(null)
-async function download(){if(!frame.current)return;try{await save(frame.current);setMessage('Снимок сохранён')}catch{setMessage('Не удалось сохранить снимок. Проверьте доступ к фото.')}}
-const [message, setMessage] = useState("");
+  const frame = useRef<View>(null);
+  async function download() {
+    if (!frame.current) return;
+    try {
+      await save(frame.current);
+      setMessage("Снимок сохранён");
+    } catch {
+      setMessage("Не удалось сохранить снимок. Проверьте доступ к фото.");
+    }
+  }
+  const [message, setMessage] = useState("");
   const [visible, setVisible] = useState(false),
     [sticker, setSticker] = useState<number>();
   const [uri, setUri] = useState<string>();
@@ -39,7 +48,8 @@ const [message, setMessage] = useState("");
       </View>
       <Action label="Выбрать фото" onPress={pick} />
       <Action label="Добавить стикер" onPress={() => setVisible(true)} />
-      <Action label="Сохранить" onPress={download}/><Sheet
+      <Action label="Сохранить" onPress={download} />
+      <Sheet
         visible={visible}
         close={() => setVisible(false)}
         select={setSticker}
