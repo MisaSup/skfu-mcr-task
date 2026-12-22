@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Привет, СКФУ",
+    "slug": "expo-00",
+    "scheme": "expo00",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
