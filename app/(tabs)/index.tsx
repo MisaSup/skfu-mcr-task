@@ -1,4 +1,4 @@
-import Sheet from "../../components/Sheet";
+import {useRef} from 'react';import {save} from '../../components/save';import Sheet from "../../components/Sheet";
 import Sticker from "../../components/Sticker";
 import { useState } from "react";
 import { Text, View, ScrollView, StyleSheet } from "react-native";
@@ -6,7 +6,7 @@ import { launchImageLibraryAsync } from "expo-image-picker";
 import Preview from "../../components/Preview";
 import Action from "../../components/Action";
 export default function Editor() {
-  const [stickers, change] = useState<number[]>([]);
+  const photo=useRef<View>(null);async function exportImage(){if(!photo.current)return;try{await save(photo.current);setNotice('Открытка сохранена')}catch{setNotice('Проверьте разрешение на сохранение фото')}}const [stickers, change] = useState<number[]>([]);
   const [visible, show] = useState(false);
   const [uri, setUri] = useState<string>();
   const [notice, setNotice] = useState("");
@@ -28,7 +28,7 @@ export default function Editor() {
   return (
     <ScrollView contentContainerStyle={styles.layout}>
       <Text style={styles.title}>Моя открытка</Text>
-      <View style={styles.photo}>
+      <View ref={photo} collapsable={false} style={styles.photo}>
         <Preview uri={uri} />
         {stickers.map((item, index) => (
           <Sticker source={item} key={index} />
@@ -36,7 +36,7 @@ export default function Editor() {
       </View>
       <Action label="Выбрать фото" onPress={choose} />
       <Action label="Добавить стикер" onPress={() => show(true)} />
-      <Sheet
+      <Action label="Сохранить" onPress={exportImage}/><Sheet
         visible={visible}
         close={() => show(false)}
         select={(src) => change((list) => [...list, src])}
