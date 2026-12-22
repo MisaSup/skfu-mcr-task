@@ -1,0 +1,9 @@
+body {
+  background: #121721;
+  color: white;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  margin: 0;
+  font: 18px system-ui;
+}
