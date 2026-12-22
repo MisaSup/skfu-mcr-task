@@ -1,4 +1,3 @@
-
 /*
     task-optional-00
     Напишите рекурсивную функцию, которая возвращает факториал числа
@@ -8,8 +7,8 @@
 */
 
 export const factorial = (n) => {
-
-}
+  return n <= 1 ? 1 : n * factorial(n - 1);
+};
 
 /*
     task-optional-01
@@ -22,8 +21,9 @@ export const factorial = (n) => {
 */
 
 export const fibonacci = (index) => {
-
-}
+  if (index < 0) return -1;
+  return index < 2 ? index : fibonacci(index - 1) + fibonacci(index - 2);
+};
 
 /*
     task-optional-02
@@ -33,8 +33,8 @@ export const fibonacci = (index) => {
 */
 
 export const isFalsy = (value) => {
-    
-}
+  return !value;
+};
 
 /*
     task-optional-03
@@ -46,8 +46,8 @@ export const isFalsy = (value) => {
 */
 
 export const palindrome = (str) => {
-
-}
+  return [...str].reverse().join("") === str;
+};
 
 /*
     task-optional-04
@@ -65,8 +65,10 @@ export const palindrome = (str) => {
 */
 
 export const keepRepeated = (str) => {
-
-}
+  const counts = new Map();
+  for (const c of str.toLowerCase()) counts.set(c, (counts.get(c) ?? 0) + 1);
+  return [...str].filter((c) => counts.get(c.toLowerCase()) > 1).join("");
+};
 
 /*
     task-optional-05
@@ -84,6 +86,12 @@ export const keepRepeated = (str) => {
 */
 
 export const uniqueChars = (str) => {
-
-}
-
+  const seen = new Set();
+  let result = "";
+  for (const c of str) {
+    let key = c.toLowerCase();
+    if (!seen.has(key)) result += c;
+    seen.add(key);
+  }
+  return result;
+};
