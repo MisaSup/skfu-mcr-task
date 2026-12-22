@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Темп · беговой клуб</title>
+    <link rel="icon" href="pace.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <img width="42" src="pace.svg" alt="Темп" />
+      <nav>
+        <a href="index.html">Клуб</a><a href="form.html">Заявка</a
+        ><a href="profile.html">Профиль</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Заявка</h1>
+      <form action="profile.html">
+        <label>Имя<input type="text" value="" required /></label
+        ><label>Почта<input type="email" value="" required /></label
+        ><label>Стаж в месяцах<input type="number" value="" required /></label
+        ><label
+          >Дата первого старта<input type="date" value="" required /></label
+        ><label
+          >Дистанция<select>
+            <option>3 км</option>
+            <option>5 км</option>
+            <option>10 км</option>
+          </select></label
+        >
+        <fieldset>
+          <legend>Опыт</legend>
+          <label
+            ><input type="radio" name="level" value="new" checked />
+            Начинающий</label
+          ><label
+            ><input type="radio" name="level" value="pro" /> Опытный</label
+          >
+        </fieldset>
+        <label>О себе<textarea></textarea></label
+        ><label>Пароль<input type="password" value="" required /></label
+        ><label
+          ><input type="checkbox" required /> Согласен с правилами клуба</label
+        ><button type="submit">Сохранить</button
+        ><button type="reset">Сбросить</button>
+      </form>
+    </main>
+    <footer>
+      <img width="42" src="pace.svg" alt="Темп" />
+      <nav>
+        <a href="index.html">Клуб</a><a href="form.html">Заявка</a
+        ><a href="profile.html">Профиль</a>
+      </nav>
+      <a href="mailto:run@example.org">run@example.org</a>
+    </footer>
+  </body>
+</html>
