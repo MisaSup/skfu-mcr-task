@@ -21,5 +21,14 @@
 */
 
 export const formatDate = (date, formatString) => {
-
-}
+  const values = {
+    YYYY: date.getFullYear(),
+    MM: date.getMonth() + 1,
+    DD: date.getDate(),
+    HH: date.getHours(),
+    mm: date.getMinutes(),
+  };
+  return formatString.replace(/YYYY|MM|DD|HH|mm/g, (k) =>
+    String(values[k]).padStart(k.length, "0"),
+  );
+};

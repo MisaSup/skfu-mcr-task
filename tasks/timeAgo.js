@@ -1,3 +1,4 @@
+import { formatDate } from "./formatDate.js";
 /*
     task-timeAgo
     Напишите функцию formatTimeAgo(date), которая принимает Date (или timestamp)
@@ -19,5 +20,13 @@
 */
 
 export const formatTimeAgo = (date) => {
-
-}
+  const m = Math.floor((Date.now() - date) / 60000),
+    h = Math.floor(m / 60),
+    d = Math.floor(h / 24);
+  if (m < 1) return "just now";
+  if (m < 60) return m + (m === 1 ? " minute ago" : " minutes ago");
+  if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+  if (d === 1) return "yesterday";
+  if (d < 7) return d + " days ago";
+  return formatDate(new Date(date), "DD.MM.YYYY");
+};
