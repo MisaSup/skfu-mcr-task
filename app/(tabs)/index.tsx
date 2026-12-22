@@ -1,34 +1,6 @@
-import { ScrollView, Text, View } from "react-native";
-import { useState } from "react";
-import Action from "../../components/Action";
-import Preview from "../../components/Preview";
-export default function Home() {
-  const [ready, setReady] = useState(false);
-  return (
-    <ScrollView
-      contentContainerStyle={{ alignItems: "center", padding: 20, gap: 16 }}
-    >
-      <Text style={{ color: "#006b75", fontSize: 20, fontWeight: "bold" }}>
-        Моя открытка
-      </Text>
-      <View
-        style={{
-          width: "100%",
-          maxWidth: 320,
-          aspectRatio: 1,
-          borderRadius: 24,
-          overflow: "hidden",
-        }}
-      >
-        <Preview />
-      </View>
-      <Action label="Выбрать фото" onPress={() => setReady(false)} />
-      <Action label="Использовать фото" onPress={() => setReady(true)} />
-      <Text>
-        {ready
-          ? "Выбран пример с корги"
-          : "Выбор из галереи доступен на следующем этапе"}
-      </Text>
-    </ScrollView>
-  );
-}
+import {useState} from 'react';import {Text,View,ScrollView,StyleSheet} from 'react-native';import {launchImageLibraryAsync} from 'expo-image-picker';import Preview from '../../components/Preview';import Action from '../../components/Action';
+export default function Editor(){
+const [uri,setUri]=useState<string>();const [notice,setNotice]=useState('')
+async function choose(){try{const result=await launchImageLibraryAsync({mediaTypes:['images'],allowsEditing:true,aspect:[1,1]});if(!result.canceled){setUri(result.assets[0].uri);setNotice('')}}catch{setNotice('Не удалось открыть галерею')}}
+return <ScrollView contentContainerStyle={styles.layout}><Text style={styles.title}>Моя открытка</Text><View style={styles.photo}><Preview uri={uri}/></View><Action label="Выбрать фото" onPress={choose}/><Text accessibilityLiveRegion="polite">{notice}</Text></ScrollView>}
+const styles=StyleSheet.create({layout:{padding:18,gap:12,alignItems:'center'},title:{color:'#006b75',fontSize:21,fontWeight:'700'},photo:{width:'100%',maxWidth:320,aspectRatio:1,borderRadius:22,overflow:'hidden'}})
