@@ -21,5 +21,18 @@
 */
 
 export const getCountdown = (futureDate) => {
-
-}
+  let remaining = Math.max(
+    0,
+    Math.floor((Number(futureDate) - Date.now()) / 1000),
+  );
+  const days = Math.floor(remaining / 86400);
+  remaining %= 86400;
+  const hours = Math.floor(remaining / 3600);
+  remaining %= 3600;
+  return {
+    days,
+    hours,
+    minutes: Math.floor(remaining / 60),
+    seconds: remaining % 60,
+  };
+};
