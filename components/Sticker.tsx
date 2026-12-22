@@ -1,0 +1,1 @@
+import {Image} from 'expo-image';export default function Sticker({source}:{source:number}){return <Image source={source} style={{position:'absolute',top:'35%',left:'35%',width:84,height:84}}/>}
