@@ -21,5 +21,11 @@
 */
 
 export const formatDate = (date, formatString) => {
-
-}
+  const twoDigits = (n) => String(n).padStart(2, "0");
+  return formatString
+    .replaceAll("YYYY", String(date.getFullYear()).padStart(4, "0"))
+    .replaceAll("MM", twoDigits(date.getMonth() + 1))
+    .replaceAll("DD", twoDigits(date.getDate()))
+    .replaceAll("HH", twoDigits(date.getHours()))
+    .replaceAll("mm", twoDigits(date.getMinutes()));
+};
