@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Мой IP",
+    "slug": "expo-04",
+    "scheme": "expo04",
+    "plugins": [
+      "expo-router"
+    ]
+  }
+}
