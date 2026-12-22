@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анкета</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/29/29302.png">
+</head>
+<body>
+  <header>
+    <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png" alt="Логотип" class="logo">
+    <h1>Книжный клуб</h1>
+  </header>
+
+  <nav>
+    <a href="index.html">Главная</a>
+    <a href="form.html">Анкета</a>
+    <a href="profile.html">Профиль</a>
+  </nav>
+
+  <main>
+    <h2>Анкета участника</h2>
+    <form action="#" method="post">
+      <label>Имя:<input type="text" name="name" placeholder="Ваше имя" required></label>
+      <label>Фамилия:<input type="text" name="surname" placeholder="Ваша фамилия" required></label>
+      <label>Любимое слово на английском:<input type="text" name="word" placeholder="Book"></label>
+      <label>Email:<input type="email" name="email" placeholder="mail@example.com" required></label>
+      <label>Пароль:<input type="password" name="password" placeholder="********" required></label>
+      <label>Количество прочитанных книг за лето:<input type="number" name="books" min="0" max="100"></label>
+      <label>Возраст:<input type="number" name="age" min="1" max="120"></label>
+      <label>Счастливое число:<input type="number" name="lucky" min="0"></label>
+      <label>Дата рождения:<input type="date" name="birthday"></label>
+      <label>Любимый жанр:
+        <select name="genre">
+          <option value="fantasy">Фэнтези</option>
+          <option value="detective">Детектив</option>
+          <option value="classic">Классика</option>
+          <option value="scifi">Фантастика</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend>Формат книги:</legend>
+        <label><input type="radio" name="format" value="paper"> Бумажная</label>
+        <label><input type="radio" name="format" value="electronic"> Электронная</label>
+      </fieldset>
+      <label><input type="checkbox" name="agree" required> Согласен на обработку данных</label>
+      <label>Немного о себе:<textarea name="about" rows="3" placeholder="Расскажите о себе..."></textarea></label>
+      <div class="buttons">
+        <button type="submit">Отправить</button>
+        <button type="reset">Очистить</button>
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>Контакты: club@books.ru | +7 (999) 123-45-67</p>
+  </footer>
+</body>
+</html>
