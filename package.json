@@ -1,11 +1,17 @@
 {
   "scripts": {
-    "build": "esbuild ./src/index.ts --bundle --minify --outfile=public/script.js",
-    "dev": "esbuild ./src/index.ts --bundle --watch --outfile=public/script.js",
+    "build": "esbuild ./src/index.tsx --bundle --minify --outfile=public/script.js",
+    "dev": "esbuild ./src/index.tsx --bundle --watch --outfile=public/script.js",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/react": "19.1",
+    "@types/react-dom": "19.1",
     "esbuild": "0.28.2",
     "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
   }
 }
