@@ -1,30 +1,55 @@
-import Sheet from '../../components/Sheet';import Sticker from '../../components/Sticker';
-import * as Picker from 'expo-image-picker';
+import Sheet from "../../components/Sheet";
+import Sticker from "../../components/Sticker";
+import * as Picker from "expo-image-picker";
 import { View, ScrollView, Text, StyleSheet } from "react-native";
 import { useState } from "react";
 import Action from "../../components/Action";
 import Preview from "../../components/Preview";
 export default function Editor() {
   const [message, setMessage] = useState("");
-const [visible,setVisible]=useState(false),[sticker,setSticker]=useState<number>();const [uri,setUri]=useState<string>()
-async function pick(){try{const result=await Picker.launchImageLibraryAsync({mediaTypes:['images'],allowsEditing:true,quality:1});if(!result.canceled){setUri(result.assets[0].uri);setMessage('')}}catch{setMessage('Не удалось открыть фото')}}
-return (
+  const [visible, setVisible] = useState(false),
+    [sticker, setSticker] = useState<number>();
+  const [uri, setUri] = useState<string>();
+  async function pick() {
+    try {
+      const result = await Picker.launchImageLibraryAsync({
+        mediaTypes: ["images"],
+        allowsEditing: true,
+        quality: 1,
+      });
+      if (!result.canceled) {
+        setUri(result.assets[0].uri);
+        setMessage("");
+      }
+    } catch {
+      setMessage("Не удалось открыть фото");
+    }
+  }
+  return (
     <ScrollView
       style={{ backgroundColor: "#25292e" }}
       contentContainerStyle={styles.page}
     >
       <View style={styles.frame}>
-        <Preview uri={uri} />{sticker!=null&&<Sticker key={String(sticker)} source={sticker}/>}
+        <Preview uri={uri} />
+        {sticker != null && <Sticker key={String(sticker)} source={sticker} />}
       </View>
-      <Action
-        label="Выбрать фото"
-        onPress={pick}
+      <Action label="Выбрать фото" onPress={pick} />
+      <Action label="Добавить стикер" onPress={() => setVisible(true)} />
+      <Sheet
+        visible={visible}
+        close={() => setVisible(false)}
+        select={setSticker}
       />
       <Action
-        label="Добавить стикер"
-        onPress={() => setVisible(true)}
+        label="Сбросить"
+        onPress={() => {
+          setSticker(undefined);
+          setUri(undefined);
+          setMessage("");
+        }}
       />
-      <Sheet visible={visible} close={()=>setVisible(false)} select={setSticker}/><Action label="Сбросить" onPress={()=>{setSticker(undefined);setUri(undefined);setMessage('')}}/><Text style={{ color: "white" }}>{message}</Text>
+      <Text style={{ color: "white" }}>{message}</Text>
     </ScrollView>
   );
 }
