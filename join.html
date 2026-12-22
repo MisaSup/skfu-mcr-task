@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Заявка</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="mark.svg" width="38" alt="Кадр" />
+      <nav>
+        <a href="index.html">Клуб</a><a href="join.html">Заявка</a
+        ><a href="profile.html">Профиль</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Заявка</h1>
+      <form action="profile.html">
+        <label>Имя<input required type="text" value="" /></label
+        ><label>Почта<input required type="email" value="" /></label
+        ><label>Стаж в годах<input required type="number" value="" /></label
+        ><label>Дата рождения<input required type="date" value="" /></label
+        ><label
+          >Жанр<select>
+            <option>Пейзаж</option>
+            <option>Портрет</option>
+          </select></label
+        >
+        <fieldset>
+          <legend>Встречи</legend>
+          <label
+            ><input type="radio" name="time" value="am" checked /> Утром</label
+          ><label><input type="radio" name="time" value="pm" /> Вечером</label>
+        </fieldset>
+        <label>О себе<textarea></textarea></label
+        ><label>Пароль<input required type="password" value="" /></label
+        ><label
+          ><input type="checkbox" required /> Согласие на обработку
+          данных</label
+        ><button type="submit">Отправить</button
+        ><button type="reset">Сбросить</button>
+      </form>
+    </main>
+    <footer>
+      <img src="mark.svg" width="38" alt="Кадр" />
+      <nav>
+        <a href="index.html">Клуб</a><a href="join.html">Заявка</a
+        ><a href="profile.html">Профиль</a>
+      </nav>
+      <a href="mailto:club@example.org">club@example.org</a>
+    </footer>
+  </body>
+</html>
