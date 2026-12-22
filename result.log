@@ -1,0 +1,68 @@
+[32m✔ example insertionSort [90m(4.7858ms)[39m[39m
+[32m✔ example insertionSort does not mutate the source array [90m(0.5592ms)[39m[39m
+[32m✔ task-optional-00 factorial [90m(2.1111ms)[39m[39m
+[32m✔ task-optional-01 fibonacci [90m(0.416ms)[39m[39m
+[32m✔ task-optional-02 isFalsy [90m(0.6274ms)[39m[39m
+[32m✔ task-optional-03 palindrome [90m(2.2498ms)[39m[39m
+[32m✔ task-optional-04 keepRepeated [90m(0.7156ms)[39m[39m
+[32m✔ task-optional-05 uniqueChars [90m(0.539ms)[39m[39m
+Hello, World!
+[32m✔ task-00 helloWorld [90m(5.2147ms)[39m[39m
+[32m✔ task-01 getString [90m(0.5309ms)[39m[39m
+▶ task-02 getLength, getFirst, getLast, pushElement, popElement
+  [32m✔ getLength [90m(0.445ms)[39m[39m
+  [32m✔ getFirst [90m(0.4168ms)[39m[39m
+  [32m✔ getLast [90m(0.33ms)[39m[39m
+  [32m✔ pushElement [90m(1.9153ms)[39m[39m
+  [32m✔ popElement [90m(0.5136ms)[39m[39m
+[32m✔ task-02 getLength, getFirst, getLast, pushElement, popElement [90m(5.8947ms)[39m[39m
+[32m✔ task-03 getAnimalDescription [90m(0.7607ms)[39m[39m
+▶ task-04 getObjKeys, getObjValues
+  [32m✔ getObjKeys [90m(0.7325ms)[39m[39m
+  [32m✔ getObjValues [90m(0.371ms)[39m[39m
+[32m✔ task-04 getObjKeys, getObjValues [90m(2.2759ms)[39m[39m
+[32m✔ task-05 patchObj [90m(0.9174ms)[39m[39m
+▶ task-06 deleteItem
+  [32m✔ delete non existing item [90m(0.5638ms)[39m[39m
+  [32m✔ delete existing item [90m(0.6077ms)[39m[39m
+[32m✔ task-06 deleteItem [90m(2.4073ms)[39m[39m
+[32m✔ task-07 multiplyByTwo [90m(0.5698ms)[39m[39m
+[32m✔ task-08 getAssessments [90m(2.6484ms)[39m[39m
+▶ task-09 hasBoolean, isStringArray
+  [32m✔ hasBoolean [90m(0.499ms)[39m[39m
+  [32m✔ isStringArray [90m(0.3359ms)[39m[39m
+[32m✔ task-09 hasBoolean, isStringArray [90m(1.8005ms)[39m[39m
+[31m✖ task-10 return2007 [90m(2.9807ms)[39m[39m
+[34mℹ tests 30[39m
+[34mℹ suites 0[39m
+[34mℹ pass 29[39m
+[34mℹ fail 1[39m
+[34mℹ cancelled 0[39m
+[34mℹ skipped 0[39m
+[34mℹ todo 0[39m
+[34mℹ duration_ms 323.0083[39m
+
+[31m✖ failing tests:[39m
+
+test at __test__\required.test.js:164:1
+[31m✖ task-10 return2007 [90m(2.9807ms)[39m[39m
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'фсех Люблю! :*'
+  - 'ФсЕх лЮбЛю!:*'
+  
+      at TestContext.<anonymous> (file:///C:/Users/ASUS/skfu-mcr-task/__test__/required.test.js:165:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'фсех Люблю! :*',
+    expected: 'ФсЕх лЮбЛю!:*',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

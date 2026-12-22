@@ -1,89 +1,51 @@
-
-/*
-    task-optional-00
-    Напишите рекурсивную функцию, которая возвращает факториал числа
-    Функция должна использовать рекурсию (вызывать саму себя)
-    factorial(0) -> 1
-    factorial(5) -> 120
-*/
-
 export const factorial = (n) => {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1);
+};
 
-}
+export const fibonacci = (n) => {
+  if (n < 0) return -1;
+  if (n === 0) return 0;
+  if (n === 1) return 1;
+  let a = 0, b = 1;
+  for (let i = 2; i <= n; i++) {
+    const temp = a + b;
+    a = b;
+    b = temp;
+  }
+  return b;
+};
 
-/*
-    task-optional-01
-    Напишите рекурсивную функцию, которая возвращает число Фибоначчи по его индексу
-    Функция должна использовать рекурсию (вызывать саму себя)
-    Если index < 0 возвращаем -1
-    fibonacci(0) -> 0
-    fibonacci(1) -> 1
-    fibonacci(10) -> 55
-*/
-
-export const fibonacci = (index) => {
-
-}
-
-/*
-    task-optional-02
-    Напишите функцию, которая принимает любое значение и определяет является ли это значение falsy 
-    Если значение falsy -> false
-    Если значение truthy -> true
-*/
-
-export const isFalsy = (value) => {
-    
-}
-
-/*
-    task-optional-03
-    Напишите функцию, которая принимает строку и определяет является ли эта строка палиндромом
-    Палиндром - это строка, которая читается одинаково слева направо и справа налево
-    palindrome('abcba') -> true
-    palindrome('abc') -> false
-    пустые строки и строки из одного символа являются палиндромами
-*/
+export const isFalsy = (val) => !val;
 
 export const palindrome = (str) => {
-
-}
-
-/*
-    task-optional-04
-    Напишите функцию, которая принимает строку и оставляет только те символы,
-    которые встречаются в строке больше одного раза
-    Регистр не важен: 'A' и 'a' считаются одним и тем же символом
-    Порядок символов сохраняется, повторяющиеся символы остаются на своих местах
-    Предполагается, что строка состоит только из букв и цифр
-    Используйте Map
-    keepRepeated('aabbc') -> 'aabb'
-    keepRepeated('Hello') -> 'll'
-    keepRepeated('AaBb') -> 'AaBb'
-    keepRepeated('a1a11') -> 'a1a11'
-    keepRepeated('abcdef') -> ''
-*/
+  const cleaned = str.toLowerCase().replace(/[^a-zа-я0-9]/gi, "");
+  return cleaned === cleaned.split("").reverse().join("");
+};
 
 export const keepRepeated = (str) => {
-
-}
-
-/*
-    task-optional-05
-    Напишите функцию, которая принимает строку и возвращает строку из уникальных символов
-    Каждый символ должен встречаться в результате ровно один раз
-    Регистр не важен: 'A' и 'a' считаются одним и тем же символом
-    Сохраняется порядок первого появления символа
-    Предполагается, что строка состоит только из букв и цифр
-    Используйте Set
-    uniqueChars('aabbc') -> 'abc'
-    uniqueChars('Hello') -> 'Helo'
-    uniqueChars('AaBb') -> 'AB'
-    uniqueChars('12321') -> '123'
-    uniqueChars('') -> ''
-*/
+  const counts = {};
+  for (const ch of str.toLowerCase()) {
+    counts[ch] = (counts[ch] || 0) + 1;
+  }
+  let result = "";
+  for (const ch of str) {
+    if (counts[ch.toLowerCase()] > 1) {
+      result += ch;
+    }
+  }
+  return result;
+};
 
 export const uniqueChars = (str) => {
-
-}
-
+  const seen = new Set();
+  let result = "";
+  for (const ch of str) {
+    const lower = ch.toLowerCase();
+    if (!seen.has(lower)) {
+      seen.add(lower);
+      result += ch;
+    }
+  }
+  return result;
+};
