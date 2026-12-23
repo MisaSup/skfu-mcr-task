@@ -1,156 +1,49 @@
-
-/*
-    task-00
-    Создайте функцию, которая возвращает строку "Hello, World!"
-    - Создайте константу или переменную со значением "Hello, World!"
-    - Выведите в консоль строку "Hello, World!"
-    - Верните строку "Hello, World!"
-*/
-
-export const helloWorld = () => {
-
+export function helloWorld() {
+  const message = "Hello, World!";
+  console.log(message);
+  return message;
 }
 
-/*
-    task-01
-    Создайте функцию, которая принимает и возвращает эту же строку
-*/
+export const getString = (text) => text;
 
-export const getString = (str) => {
+export const getLength = (items) => items.length;
+export const getFirst = (items) => items[0];
+export const getLast = (items) => items[items.length - 1];
+export const pushElement = (items, item) => { items.push(item); return items; };
+export const popElement = (items) => items.pop();
 
+export function getAnimalDescription({ animal, legs, color }) {
+  return `The ${color} ${animal} has ${legs} legs`;
 }
 
-/*
-    task-02 напишите несколько функций для работы с массивами
-    1. getLength(arr)    возвращает длину 
-    2. getFirst(arr)     возвращает первый элемент
-    3. getLast(arr)      возвращает последний элемент
-    4. pushElement(arr, elem)  добавляет элемент в конец массива и возвращает массив
-    5. popElement(arr)   удаляет последний элемент и возвращает удаленный элемент
-*/
+export const getObjKeys = (target) => Object.keys(target);
+export const getObjValues = (target) => Object.values(target);
 
-export const getLength = (arr) => {
+export const patchObj = (base, extra) => ({ ...base, ...extra });
 
+export const deleteItem = (items, target) => items.filter((val) => val !== target);
+
+export const multiplyByTwo = (nums) => nums.map((x) => x * 2);
+
+export function getAssessments(scores) {
+  return scores.reduce((acc, s) => {
+    if (s === 10) acc[5]++;
+    else if (s >= 8) acc[4]++;
+    else if (s >= 5) acc[3]++;
+    else acc[2]++;
+    return acc;
+  }, { 5: 0, 4: 0, 3: 0, 2: 0 });
 }
 
-export const getFirst = (arr) => {
+export const hasBoolean = (items) => items.some((v) => typeof v === "boolean");
 
+export const isStringArray = (items) => Array.isArray(items) && items.length > 0 && items.every((v) => typeof v === "string");
+
+export function return2007(text) {
+  return text
+    .split("")
+    .reduce((res, ch, idx) => {
+      const c = ch === "В" ? "Ф" : ch === "в" ? "ф" : ch;
+      return res + (idx % 2 === 0 ? c.toUpperCase() : c.toLowerCase());
+    }, "") + ":*";
 }
-
-export const getLast = (arr) => {
-
-}
-
-export const pushElement = (arr, elem) => {
-
-}
-
-export const popElement = (arr) => {
-
-}
-
-/*
-    task-03 напишите функцию, которая принимает объект и склеивает из значений его свойст строку
-    Используйте интерполяицию: https://code-basics.com/ru/languages/javascript/lessons/interpolation
-    Используйте деструктуризацию: https://javascript.info/destructuring-assignment#object-destructuring
-
-    Свойства объекта: 
-    {
-        animal: string,
-        legs: number,
-        color: string,
-    }
-
-    пример ответа: "The white cat has 4 legs"
-*/
-
-export const getAnimalDescription = (obj) => {
-
-}
-
-/*
-    task-04 Напишите две функции, которые принимают объект и возвращают ключи и значения объекта в виде массива 
-*/
-
-export const getObjKeys = (obj) => {
-
-}
-
-export const getObjValues = (obj) => {
-
-}
-
-/*
-    task-05 Напишите две функцию, которая добавляет новое свойство в объект или меняет существующее
-    Функция принимает два объекта: объект который нужно обновить и объект со свойствами которые нужно добавить
-    Возвращает новый объект
-    Попробуйте spread оператор: https://developer.mozilla.org/ru/docs/Web/JavaScript/Reference/Operators/Spread_syntax
-*/
-
-export const patchObj = (obj, updates) => {
-
-}
-
-/*
-    task-06 Напишите функцию, которая принимает массив и элемент, который нужно удалить
-    Функция возвращает новый массив и не мутирует исходный
-    Если элемента нет в массиве просто возвращаем новую копию массива
-*/
-
-export const deleteItem = (arr, item) => {
-
-}
-
-/*
-    task-07 Напишите функцию которая принимает массив чисел и возвращает новый массив где все числа умножены на 2
-*/
-
-export const multiplyByTwo = (arr) => {
-
-}
-
-/*
-    task-08 Напишите функцию которая принимает массив c количеством выполненных заданий и возвращает объект с оценками за задание
-    Если студент выполнил все 10 заданий оценка будет 5
-    Если 8-9 - 4
-    Если 5-7 - 3
-    Если 0-4 - 2
-
-    Входной массив: [10, 5, 9, 3, 7, 7, 4, 8, 0, 5]
-    Вывод функции: {5: 1, 4: 2, 3: 4, 2: 3}
-*/
-
-export const getAssessments = (arr) => {
-
-}
-
-/*
-    task-09 Напишите две функции которые принимают массив и возвращают значение типа boolean
-    hasBoolean - true если в массиве хотя бы один элемент является boolean
-    isStringArray - true если все элементы массива являются строками
-    Для пустого массива isStringArray возвращает false
-*/
-
-export const hasBoolean = (arr) => {
-
-}
-
-export const isStringArray = (arr) => {
-
-}
-
-/*
-    task-10 Напишите функцию, которая принимает строку и возвращает измененную строку в эмо стиле
-       "Всех Люблю!" -> "ФсЕх лЮбЛю!:*"
-       Буква В заменяется на Ф
-       Каждый четный символ - заглавныя буква
-       В конце добавляется эмодзи поцелуйчика :*
-       Используйте методы массива reduce, split, join
-*/
-
-export const return2007 = (str) => {
-
-}
-
-
-
