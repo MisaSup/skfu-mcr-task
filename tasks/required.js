@@ -127,5 +127,4 @@ export const return2007 = (str) => {
             const isEvenIndex = index % 2 === 0;
             return acc + (isEvenIndex ? char.toUpperCase() : char.toLowerCase());
         }, '') + ':*';
-
 }
