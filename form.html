@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Анкета — Книжный клуб</title>
+  <link rel="icon" href="https://picsum.photos/32">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="https://picsum.photos/seed/logo/40" alt="логотип" width="40">
+    <b>Книжный клуб</b>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="form.html">Анкета</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Анкета участника</h1>
+    <form>
+      <label>Имя:</label>
+      <input type="text" name="name" placeholder="Мария">
+
+      <label>Прозвище:</label>
+      <input type="text" name="nickname" placeholder="Книжный Червь">
+
+      <label>Любимое слово на английском:</label>
+      <input type="text" name="word" placeholder="serendipity">
+
+      <label>Email:</label>
+      <input type="email" name="email" placeholder="you@mail.ru">
+
+      <label>Пароль:</label>
+      <input type="password" name="password">
+
+      <label>Возраст:</label>
+      <input type="number" name="age">
+
+      <label>Книг прочитано за лето:</label>
+      <input type="number" name="books">
+
+      <label>Счастливое число:</label>
+      <input type="number" name="lucky">
+
+      <label>Дата рождения:</label>
+      <input type="date" name="birthday">
+
+      <label>Любимый жанр:</label>
+      <select name="genre">
+        <option>Фэнтези</option>
+        <option>Детектив</option>
+        <option>Классика</option>
+      </select>
+
+      <p>Как вы читаете?</p>
+      <label><input type="radio" name="reading" checked> Бумажные</label>
+      <label><input type="radio" name="reading"> Электронные</label>
+      <label><input type="radio" name="reading"> Аудио</label>
+
+      <label><input type="checkbox" name="agree"> Согласен на обработку данных</label>
+
+      <label>Немного о себе:</label>
+      <textarea name="about" rows="3"></textarea>
+
+      <p>
+        <button type="submit">Отправить</button>
+        <button type="reset">Сбросить</button>
+      </p>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2026 Книжный клуб. Почта: club@mail.ru</p>
+    <nav>
+      <a href="index.html">Главная</a> |
+      <a href="form.html">Анкета</a> |
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </footer>
+</body>
+</html>
