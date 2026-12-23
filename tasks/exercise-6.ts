@@ -78,8 +78,8 @@ const users: User[] = [
     }
 ];
 
-export function swap(v1, v2) {
-    return [v2, v1];
+export function swap<A, B>(first: A, second: B): [B, A] {
+    return [second, first];
 }
 
 function test1() {
