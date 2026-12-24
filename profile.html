@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Киноклуб «Кадр» — Профиль</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand__logo" src="./assets/logo.svg" alt="Логотип киноклуба Кадр">
+        <span>
+          <span class="brand__name">Киноклуб «Кадр»</span>
+          <span class="brand__tag">Студенческое сообщество кинолюбителей</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link" href="./index.html">Главная</a>
+        <a class="nav__link" href="./form.html">Анкета</a>
+        <a class="nav__link nav__link--active" href="./profile.html">Профиль</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="card">
+        <div class="profile-head">
+          <img class="profile-head__avatar" src="./assets/avatar.svg" alt="Фото пользователя">
+          <div>
+            <h1 class="profile-head__name" data-field="fullName">Денис Бобров</h1>
+            <p class="profile-head__role">Участник клуба • ПМИ-б-о-25-1</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Данные анкеты</h2>
+        <dl class="profile-list">
+          <div class="profile-row">
+            <dt>Имя и фамилия</dt>
+            <dd data-field="fullName">Денис Бобров</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Любимый фильм</dt>
+            <dd data-field="favoriteFilm">Интерстеллар</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Email</dt>
+            <dd data-field="email">denis.bobrov@example.ru</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Пароль профиля</dt>
+            <dd>••••••••</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Фильмов в месяц</dt>
+            <dd data-field="filmsPerMonth">10</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Дата рождения</dt>
+            <dd data-field="birthDate">2007-04-15</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Любимый жанр</dt>
+            <dd data-field="genre">Научная фантастика</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Формат участия</dt>
+            <dd data-field="format">В зале с обсуждением</dd>
+          </div>
+          <div class="profile-row">
+            <dt>О себе</dt>
+            <dd data-field="about">Люблю научную фантастику, режиссуру Кристофера Нолана и обсуждения после показов.</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Рассылка афиши</dt>
+            <dd data-field="newsletter">Да</dd>
+          </div>
+          <div class="profile-row">
+            <dt>Согласие на обработку данных</dt>
+            <dd data-field="consent">Подтверждено</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Изменение пароля</h2>
+        <p class="card__subtitle">Для безопасности используйте пароль длиной не менее 6 символов.</p>
+        <form class="form" id="password-form">
+          <div class="field">
+            <label class="field__label" for="currentPassword">Введите пароль</label>
+            <input class="input" id="currentPassword" name="currentPassword" type="password" placeholder="Текущий пароль" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="newPassword">Введите новый пароль</label>
+            <input class="input" id="newPassword" name="newPassword" type="password" minlength="6" placeholder="Новый пароль" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="confirmPassword">Повторите новый пароль</label>
+            <input class="input" id="confirmPassword" name="confirmPassword" type="password" minlength="6" placeholder="Повтор нового пароля" required>
+          </div>
+          <div class="status-msg" id="pwd-status" role="status"></div>
+          <button class="btn btn--primary" type="submit">Сохранить новый пароль</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <img class="brand__logo" src="./assets/logo.svg" alt="Логотип киноклуба Кадр">
+        <div>
+          <div class="brand__name">Киноклуб «Кадр»</div>
+          <div class="brand__tag">СКФУ • Корпус 2, ауд. 402</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="./index.html">Главная</a>
+        <a href="./form.html">Анкета</a>
+        <a href="./profile.html">Профиль</a>
+      </nav>
+      <div class="footer-contacts">
+        <span>Email: kadr-club@example.ru</span>
+        <span>Telegram: @kadr_skfu</span>
+        <span>© 2026 Киноклуб «Кадр»</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const saved = localStorage.getItem("kadrProfile");
+    if (saved) {
+      try {
+        const profile = JSON.parse(saved);
+        Object.entries(profile).forEach(([key, value]) => {
+          document.querySelectorAll(`[data-field="${key}"]`).forEach((el) => {
+            if (value) el.textContent = String(value);
+          });
+        });
+      } catch {
+        // Ignore malformed localStorage data
+      }
+    }
+
+    const pwdForm = document.querySelector("#password-form");
+    const pwdStatus = document.querySelector("#pwd-status");
+
+    pwdForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const next = pwdForm.querySelector("#newPassword").value;
+      const repeat = pwdForm.querySelector("#confirmPassword").value;
+
+      pwdStatus.classList.remove("status-msg--error");
+      if (next !== repeat) {
+        pwdStatus.textContent = "Ошибка: новые пароли не совпадают.";
+        pwdStatus.classList.add("status-msg--error", "status-msg--visible");
+        return;
+      }
+
+      pwdStatus.textContent = "Пароль успешно обновлён.";
+      pwdStatus.classList.add("status-msg--visible");
+      pwdForm.reset();
+    });
+  </script>
+</body>
+</html>
