@@ -10,15 +10,33 @@ var Spinner = ({ text = "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430..." } 
 
 // src/entities/ip/api/getIpApi.ts
 async function getIpApi() {
-  const response = await fetch("https://api.ipify.org?format=json");
-  if (!response.ok) {
-    throw new Error(`\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C IP (\u043A\u043E\u0434 ${response.status})`);
+  try {
+    const response = await fetch("https://api.ipify.org?format=json");
+    if (!response.ok) {
+      throw new Error(`\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C IP (\u043A\u043E\u0434 ${response.status})`);
+    }
+    const data = await response.json();
+    if (!data.ip) {
+      throw new Error("\u0421\u0435\u0440\u0432\u0435\u0440 \u043D\u0435 \u0432\u0435\u0440\u043D\u0443\u043B IP-\u0430\u0434\u0440\u0435\u0441");
+    }
+    return data.ip;
+  } catch {
+    try {
+      const fallback = await fetch("https://ipwho.is/");
+      if (!fallback.ok) {
+        throw new Error("\u0421\u0435\u0440\u0432\u0438\u0441 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F IP \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u0435\u043D");
+      }
+      const data = await fallback.json();
+      if (!data.ip) {
+        throw new Error("\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0438\u0442\u044C IP-\u0430\u0434\u0440\u0435\u0441");
+      }
+      return data.ip;
+    } catch {
+      throw new Error(
+        "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0438\u0442\u044C\u0441\u044F \u043A \u0441\u0435\u0440\u0432\u0438\u0441\u0443 \u043E\u043F\u0440\u0435\u0434\u0435\u043B\u0435\u043D\u0438\u044F IP. \u041E\u0442\u043A\u043B\u044E\u0447\u0438\u0442\u0435 \u0431\u043B\u043E\u043A\u0438\u0440\u043E\u0432\u0449\u0438\u043A \u0438\u043B\u0438 \u043F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0441\u0435\u0442\u044C."
+      );
+    }
   }
-  const data = await response.json();
-  if (!data.ip) {
-    throw new Error("\u0421\u0435\u0440\u0432\u0435\u0440 \u043D\u0435 \u0432\u0435\u0440\u043D\u0443\u043B IP-\u0430\u0434\u0440\u0435\u0441");
-  }
-  return data.ip;
 }
 
 // src/widgets/IpViewer/IpViewer.ts
