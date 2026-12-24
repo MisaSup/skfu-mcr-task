@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мурр-Клуб — Анкета</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone-frame">
+    <header>
+      <div class="brand">
+        <img src="assets/logo.png" alt="Логотип Мурр-Клуба">
+        <span>Мурр-Клуб</span>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a class="active" href="form.html">Анкета</a>
+        <a href="profile.html">Профиль</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <h1>Анкета гостя и волонтёра</h1>
+        <form action="profile.html" method="get">
+          <label class="field">Имя или прозвище
+            <input type="text" name="nickname" required placeholder="Например, Барсик">
+          </label>
+          <label class="field">Email
+            <input type="email" name="email" required placeholder="cat@example.com">
+          </label>
+          <label class="field">Пароль кабинета
+            <input type="password" name="password" required>
+          </label>
+          <label class="field">Сколько котов дома
+            <input type="number" name="cats_count" min="0" max="20" value="1">
+          </label>
+          <label class="field">Предпочитаемая дата визита
+            <input type="date" name="visit_date">
+          </label>
+          <label class="field">Любимый напиток
+            <select name="drink">
+              <option value="latte">Чай</option>
+              <option value="matcha">Кофе</option>
+              <option value="tea">Молоко</option>
+            </select>
+          </label>
+          <fieldset class="group">
+            <legend>Формат участия</legend>
+            <label><input type="radio" name="role" value="guest" checked> Гость</label>
+            <label><input type="radio" name="role" value="volunteer"> Волонтёр</label>
+            <label><input type="radio" name="role" value="patron"> Опекун</label>
+          </fieldset>
+          <label class="group">
+            <span><input type="checkbox" name="agree" required> Согласен с правилами общения с котиками</span>
+          </label>
+          <label class="field">О себе и любимых породах
+            <textarea name="bio" rows="3" placeholder="Люблю спокойных британцев..."></textarea>
+          </label>
+          <div class="actions">
+            <button class="btn" type="submit">Отправить</button>
+            <button class="btn secondary" type="reset">Сбросить</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand">
+        <img src="assets/logo.png" alt="">
+        <span>Мурр-Клуб</span>
+      </div>
+      <p>Навигация: <a href="index.html">Главная</a> · <a href="form.html">Анкета</a> · <a href="profile.html">Профиль</a></p>
+      <p>Контакты: hello@murr-club.example · ул. Пушистая, 12</p>
+    </footer>
+  </div>
+</body>
+</html>
