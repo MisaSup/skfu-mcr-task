@@ -1,54 +1,93 @@
-import { useState } from 'react';
-import { View, StyleSheet } from 'react-native';
+import type { ImageSource } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
+import { useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import Button from '@/components/button';
+import { AddStickerButton } from '@/components/circle-button';
+import { StickerGallery } from '@/components/emoji-list';
+import { StickerSheet } from '@/components/emoji-picker';
+import { StickerOverlay } from '@/components/emoji-sticker';
+import { ActionIconButton } from '@/components/icon-button';
 import ImageViewer from '@/components/image-viewer';
 
-const PlaceholderImage = require('@/assets/images/background-image.png');
+const defaultCanvas = require('@/assets/images/background-image.png');
 
-export default function Index() {
-  const [selectedImage, setSelectedImage] = useState<string | undefined>(undefined);
+export default function HomeTab() {
+  const [photoUri, setPhotoUri] = useState<string | undefined>(undefined);
+  const [isEditing, setIsEditing] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [activeSticker, setActiveSticker] = useState<ImageSource | undefined>(undefined);
 
-  const pickImageAsync = async () => {
-    const result = await ImagePicker.launchImageLibraryAsync({
+  const handleChoosePhoto = async () => {
+    const pickerResult = await ImagePicker.launchImageLibraryAsync({
       mediaTypes: ['images'],
       allowsEditing: true,
       quality: 1,
     });
 
-    if (!result.canceled) {
-      setSelectedImage(result.assets[0].uri);
-    } else {
-      alert('You did not select any image.');
+    if (!pickerResult.canceled) {
+      setPhotoUri(pickerResult.assets[0].uri);
+      setIsEditing(true);
     }
   };
 
+  const handleResetCanvas = () => {
+    setIsEditing(false);
+    setActiveSticker(undefined);
+  };
+
   return (
-    <View style={styles.container}>
-      <View style={styles.imageContainer}>
-        <ImageViewer imgSource={PlaceholderImage} selectedImage={selectedImage} />
+    <View style={styles.screen}>
+      <View style={styles.canvasZone}>
+        <View>
+          <ImageViewer imgSource={defaultCanvas} selectedImage={photoUri} />
+          {activeSticker ? <StickerOverlay baseSize={48} source={activeSticker} /> : null}
+        </View>
       </View>
-      <View style={styles.footerContainer}>
-        <Button theme="primary" label="Choose a photo" onPress={pickImageAsync} />
-        <Button label="Use this photo" />
-      </View>
+
+      {isEditing ? (
+        <View style={styles.toolbarZone}>
+          <View style={styles.toolbarRow}>
+            <ActionIconButton iconName="refresh" caption="Сброс" onPress={handleResetCanvas} />
+            <AddStickerButton onPress={() => setSheetOpen(true)} />
+            <ActionIconButton iconName="save-alt" caption="Сохранить" onPress={() => {}} />
+          </View>
+        </View>
+      ) : (
+        <View style={styles.toolbarZone}>
+          <Button theme="primary" label="Выбрать фото" onPress={handleChoosePhoto} />
+          <Button label="Использовать текущее" onPress={() => setIsEditing(true)} />
+        </View>
+      )}
+
+      <StickerSheet visible={sheetOpen} onDismiss={() => setSheetOpen(false)}>
+        <StickerGallery
+          onPickSticker={setActiveSticker}
+          onCloseSheet={() => setSheetOpen(false)}
+        />
+      </StickerSheet>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  screen: {
     flex: 1,
     backgroundColor: '#25292e',
     alignItems: 'center',
   },
-  imageContainer: {
+  canvasZone: {
     flex: 1,
     paddingTop: 28,
   },
-  footerContainer: {
+  toolbarZone: {
     flex: 1 / 3,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  toolbarRow: {
+    flexDirection: 'row',
     alignItems: 'center',
   },
 });
