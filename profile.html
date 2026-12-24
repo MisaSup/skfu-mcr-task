@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мурр-Клуб — Профиль</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="phone-frame">
+    <header>
+      <div class="brand">
+        <img src="assets/logo.png" alt="Логотип Мурр-Клуба">
+        <span>Мурр-Клуб</span>
+      </div>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="form.html">Анкета</a>
+        <a class="active" href="profile.html">Профиль</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card">
+        <img class="avatar" src="assets/avatar.jpg" alt="Фото пользователя">
+        <h1>Профиль участника</h1>
+        <p><strong>Имя:</strong> Барсик</p>
+        <p><strong>Email:</strong> cat@example.com</p>
+        <p><strong>Котов дома:</strong> 1</p>
+        <p><strong>Дата визита:</strong> 2026-12-28</p>
+        <p><strong>Напиток:</strong> Чай</p>
+        <p><strong>Формат:</strong> Гость</p>
+        <p><strong>О себе:</strong> Люблю спокойных британцев и долгие посиделки.</p>
+      </section>
+
+      <section class="card">
+        <h2>Смена пароля</h2>
+        <form action="#" method="post">
+          <label class="field">Текущий пароль
+            <input type="password" name="current_password" required>
+          </label>
+          <label class="field">Новый пароль
+            <input type="password" name="new_password" required>
+          </label>
+          <label class="field">Повторите новый пароль
+            <input type="password" name="confirm_password" required>
+          </label>
+          <div class="actions">
+            <button class="btn" type="submit">Сохранить пароль</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand">
+        <img src="assets/logo.png" alt="">
+        <span>Мурр-Клуб</span>
+      </div>
+      <p>Навигация: <a href="index.html">Главная</a> · <a href="form.html">Анкета</a> · <a href="profile.html">Профиль</a></p>
+      <p>Контакты: hello@murr-club.example · ул. Пушистая, 12</p>
+    </footer>
+  </div>
+</body>
+</html>
