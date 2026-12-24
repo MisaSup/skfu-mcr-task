@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 210" width="390" height="210">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2b1e16"/>
+      <stop offset="55%" stop-color="#1a161b"/>
+      <stop offset="100%" stop-color="#111014"/>
+    </linearGradient>
+    <radialGradient id="beam" cx="0.2" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="390" height="210" rx="18" fill="url(#bg)"/>
+  <rect width="390" height="210" rx="18" fill="url(#beam)"/>
+  <polygon points="56,64 330,22 330,188 56,142" fill="#f59e0b" opacity="0.1"/>
+  <circle cx="304" cy="96" r="56" fill="none" stroke="#f59e0b" stroke-opacity="0.28" stroke-width="2"/>
+  <circle cx="304" cy="96" r="34" fill="none" stroke="#fef3c7" stroke-opacity="0.2" stroke-width="2"/>
+  <circle cx="304" cy="96" r="8" fill="#f59e0b" opacity="0.65"/>
+  <g fill="#f59e0b" opacity="0.85">
+    <rect x="24" y="16" width="12" height="10" rx="2"/>
+    <rect x="44" y="16" width="12" height="10" rx="2"/>
+    <rect x="64" y="16" width="12" height="10" rx="2"/>
+    <rect x="24" y="184" width="12" height="10" rx="2"/>
+    <rect x="44" y="184" width="12" height="10" rx="2"/>
+    <rect x="64" y="184" width="12" height="10" rx="2"/>
+  </g>
+  <text x="26" y="88" fill="#fef3c7" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="2">СЕЗОН ОСЕНЬ — ЗИМА</text>
+  <text x="26" y="124" fill="#ffffff" font-family="system-ui, sans-serif" font-size="30" font-weight="800">Киноклуб «Кадр»</text>
+  <text x="26" y="152" fill="#d6d3d1" font-family="system-ui, sans-serif" font-size="14">Смотрим, спорим и открываем кино</text>
+</svg>
