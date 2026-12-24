@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Киноклуб «Кадр» — Главная</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="site-header">
+      <a class="brand" href="./index.html">
+        <img class="brand__logo" src="./assets/logo.svg" alt="Логотип киноклуба Кадр">
+        <span>
+          <span class="brand__name">Киноклуб «Кадр»</span>
+          <span class="brand__tag">Студенческое сообщество кинолюбителей</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a class="nav__link nav__link--active" href="./index.html">Главная</a>
+        <a class="nav__link" href="./form.html">Анкета</a>
+        <a class="nav__link" href="./profile.html">Профиль</a>
+      </nav>
+    </header>
+
+    <main class="main">
+      <img class="hero-img" src="./assets/hero.svg" alt="Афиша киноклуба Кадр">
+
+      <section class="card">
+        <h1 class="card__title">Вступай в наш киноклуб</h1>
+        <p class="card__subtitle">
+          Каждую пятницу собираемся в аудитории 402, смотрим авторскую классику и
+          современные фестивали, а после обсуждаем сюжет, монтаж и саундтрек за чаем.
+        </p>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat__num">48</span>
+            <span class="stat__label">показов в год</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">120+</span>
+            <span class="stat__label">участников</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">19:00</span>
+            <span class="stat__label">каждую пятницу</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Ближайшие показы</h2>
+        <ul class="schedule">
+          <li class="schedule__item">
+            <div>
+              <div class="schedule__film">«Сталкер» (1979)</div>
+              <div class="schedule__meta">Андрей Тарковский • Sci-Fi / драма</div>
+            </div>
+            <span class="badge">Пт, 26 дек</span>
+          </li>
+          <li class="schedule__item">
+            <div>
+              <div class="schedule__film">«Паразиты» (2019)</div>
+              <div class="schedule__meta">Пон Джун-хо • Триллер</div>
+            </div>
+            <span class="badge">Пт, 9 янв</span>
+          </li>
+          <li class="schedule__item">
+            <div>
+              <div class="schedule__film">«Отель „Гранд Будапешт“»</div>
+              <div class="schedule__meta">Уэс Андерсон • Комедия</div>
+            </div>
+            <span class="badge">Пт, 16 янв</span>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 class="card__title">Как попасть в клуб?</h2>
+        <p class="card__subtitle">
+          Заполни короткую анкету участника — расскажи о любимых жанрах и удобном формате.
+          После отправки данные появятся в твоём профиле.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="./form.html">Заполнить анкету</a>
+          <a class="btn btn--secondary" href="./profile.html">Мой профиль</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-top">
+        <img class="brand__logo" src="./assets/logo.svg" alt="Логотип киноклуба Кадр">
+        <div>
+          <div class="brand__name">Киноклуб «Кадр»</div>
+          <div class="brand__tag">СКФУ • Корпус 2, ауд. 402</div>
+        </div>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="./index.html">Главная</a>
+        <a href="./form.html">Анкета</a>
+        <a href="./profile.html">Профиль</a>
+      </nav>
+      <div class="footer-contacts">
+        <span>Email: kadr-club@example.ru</span>
+        <span>Telegram: @kadr_skfu</span>
+        <span>© 2026 Киноклуб «Кадр»</span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
