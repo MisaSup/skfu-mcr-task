@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Профиль — Респавн</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <style>
+    :root {
+      --bg: #12131a; --card: #1c1e29; --ink: #eceef5; --muted: #8a90a6;
+      --accent: #7c5cff; --accent-2: #22d3a6; --line: #2a2d3d;
+      --radius: 18px; --shadow: 0 6px 18px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #08090d; color: var(--ink); line-height: 1.45;
+    }
+    .app {
+      width: 430px; min-height: 932px; margin: 0 auto;
+      background: var(--bg); display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    @media (max-width: 430px) { .app { width: 100%; } }
+
+    .header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 18px; background: var(--card);
+      border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .logo img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; box-shadow: var(--shadow); }
+    .logo span { font-size: 19px; font-weight: 700; letter-spacing: .3px; }
+    .logo small {
+      display: block; font-size: 10px; color: var(--muted);
+      letter-spacing: .5px; text-transform: uppercase;
+    }
+    .burger {
+      width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--bg); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 4px; cursor: pointer;
+    }
+    .burger i { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; }
+    .nav-panel {
+      position: absolute; top: 67px; left: 0; right: 0; background: var(--card);
+      border-bottom: 1px solid var(--line); padding: 8px 18px 16px;
+      display: none; flex-direction: column; gap: 4px; z-index: 9; box-shadow: var(--shadow);
+    }
+    .nav-panel.open { display: flex; }
+    .nav-panel a {
+      text-decoration: none; color: var(--ink); padding: 11px 12px;
+      border-radius: 12px; font-size: 15px; display: flex; align-items: center; gap: 10px;
+    }
+    .nav-panel a.active { background: var(--bg); color: var(--accent); font-weight: 600; }
+    .nav-panel a:hover { background: var(--bg); }
+
+    main { flex: 1; padding: 0 0 24px; }
+
+    .profile-head {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px; background: var(--card); border-bottom: 1px solid var(--line);
+    }
+    .avatar {
+      width: 78px; height: 78px; border-radius: 50%; object-fit: cover;
+      border: 3px solid var(--accent); box-shadow: var(--shadow); flex-shrink: 0;
+    }
+    .profile-head h2 { margin: 0 0 3px; font-size: 20px; color: #fff; }
+    .profile-head p { margin: 0; font-size: 13px; color: var(--muted); }
+    .tag {
+      display: inline-block; font-size: 10.5px; background: #2a2147;
+      color: #a78bfa; padding: 3px 9px; border-radius: 999px; margin-top: 5px;
+    }
+
+    .profile-section { padding: 16px 18px 0; }
+    .profile-section h3 {
+      font-size: 16px; margin: 0 0 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px 15px;
+      box-shadow: var(--shadow); margin-bottom: 12px;
+    }
+    .info-list { padding: 0; margin: 0; list-style: none; }
+    .info-list li {
+      display: flex; justify-content: space-between; gap: 12px;
+      font-size: 14px; padding: 11px 0; border-bottom: 1px dashed var(--line);
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list span:first-child { color: var(--muted); flex-shrink: 0; }
+    .info-list span:last-child { text-align: right; font-weight: 500; color: #fff; }
+
+    .password-box {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .password-box .field { margin-bottom: 11px; }
+    .password-box .field:last-of-type { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: 13px; font-weight: 600;
+      margin-bottom: 6px; color: #c9cde0;
+    }
+    input[type="password"] {
+      width: 100%; padding: 12px 13px; border: 1px solid var(--line);
+      border-radius: 12px; background: var(--bg); font-family: inherit;
+      font-size: 15px; color: var(--ink); outline: none;
+    }
+    input[type="password"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(124,92,255,.2);
+    }
+    .btn {
+      width: 100%; font-family: inherit; font-size: 15px; font-weight: 600;
+      padding: 14px; border-radius: 13px; border: none; cursor: pointer;
+      background: var(--accent); color: #fff;
+      box-shadow: 0 6px 14px rgba(124,92,255,.35);
+      transition: transform .1s;
+    }
+    .btn:active { transform: scale(.97); }
+    .strength {
+      height: 5px; background: var(--line); border-radius: 4px;
+      margin-top: 7px; overflow: hidden;
+    }
+    .strength i {
+      display: block; height: 100%; width: 0;
+      background: var(--accent-2); border-radius: 4px;
+      transition: width .3s;
+    }
+
+    .empty-note {
+      text-align: center; padding: 24px 18px;
+      color: var(--muted); font-size: 14px;
+    }
+    .empty-note a { color: var(--accent); text-decoration: none; }
+
+    .footer {
+      background: var(--card); border-top: 1px solid var(--line);
+      padding: 18px; margin-top: auto;
+    }
+    .footer-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .footer-top img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+    .footer-top b { font-size: 15px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 12px; }
+    .footer-nav a { text-decoration: none; color: var(--muted); font-size: 13px; }
+    .footer-nav a:hover { color: var(--accent); }
+    .footer-contact { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+    .footer-contact a { color: var(--accent-2); text-decoration: none; }
+    .copy {
+      font-size: 11px; color: #5a5f75; margin-top: 10px;
+      border-top: 1px dashed var(--line); padding-top: 10px;
+    }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 26px;
+      transform: translateX(-50%) translateY(120%);
+      background: #2a2d3d; color: #fff; font-size: 13.5px;
+      padding: 12px 20px; border-radius: 999px;
+      box-shadow: var(--shadow); transition: transform .35s ease;
+      z-index: 99; white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <a class="logo" href="index.html">
+      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=120&h=120&fit=crop" alt="Логотип Респавн">
+      <span>Респавн<small>игровой клуб</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i><i></i></button>
+  </header>
+
+  <nav class="nav-panel" id="navPanel">
+    <a href="index.html">🏠 Главная</a>
+    <a href="form.html">📝 Анкета</a>
+    <a href="profile.html" class="active">👤 Профиль</a>
+  </nav>
+
+  <main>
+    <div id="profileContent"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=120&h=120&fit=crop" alt="Логотип">
+      <b>Респавн</b>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">Главная</a>
+      <a href="form.html">Анкета</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <div class="footer-contact">
+     
+    </div>
+    <div class="copy">© 2026 Клуб любителей компьютерных игр «Респавн».</div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navPanel = document.getElementById('navPanel');
+  burger.addEventListener('click', () => navPanel.classList.toggle('open'));
+
+  const toast = document.getElementById('toast');
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  const content = document.getElementById('profileContent');
+  const raw = localStorage.getItem('respawnProfile');
+
+  if (!raw) {
+    content.innerHTML = `
+      <div class="empty-note">
+        <p>Профиль ещё не заполнен.</p>
+        <p><a href="form.html">→ Заполнить анкету</a></p>
+      </div>`;
+  } else {
+    const p = JSON.parse(raw);
+
+    content.innerHTML = `
+      <div class="profile-head">
+        <img class="avatar" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&h=200&fit=crop" alt="Аватар">
+        <div>
+          <h2>${p.name || 'Безымянный'}</h2>
+          <p>${p.email || ''}</p>
+          <span class="tag">${p.level || 'Геймер'}</span>
+        </div>
+      </div>
+
+      <div class="profile-section">
+        <h3>📋 Данные анкеты</h3>
+        <div class="card">
+          <ul class="info-list">
+            <li><span>Возраст</span><span>${p.age || '—'}</span></li>
+            <li><span>Часов в неделю</span><span>${p.hours || '—'}</span></li>
+            <li><span>Дата рождения</span><span>${p.birthday || '—'}</span></li>
+            <li><span>Любимый жанр</span><span>${p.genre || '—'}</span></li>
+            <li><span>Уровень</span><span>${p.level || '—'}</span></li>
+            <li><span>Платформа</span><span>${p.platform || '—'}</span></li>
+            <li><span>Новости клуба</span><span>${p.news ? 'Да' : 'Нет'}</span></li>
+          </ul>
+        </div>
+
+        <h3>💬 О себе</h3>
+        <div class="card">
+          <p style="margin:0;color:#b8bdd0;font-size:14px;">${p.about || 'Пользователь не рассказал о себе.'}</p>
+        </div>
+
+        <h3>🔒 Смена пароля</h3>
+        <div class="password-box">
+          <div class="field">
+            <label for="oldPass">Введите пароль</label>
+            <input type="password" id="oldPass" placeholder="Текущий пароль">
+          </div>
+          <div class="field">
+            <label for="newPass">Введите новый пароль</label>
+            <input type="password" id="newPass" placeholder="Новый пароль">
+            <div class="strength"><i id="strengthBar"></i></div>
+          </div>
+          <div class="field">
+            <label for="repeatPass">Повторите новый пароль</label>
+            <input type="password" id="repeatPass" placeholder="Ещё раз">
+          </div>
+          <button class="btn" id="changePassBtn">Сохранить новый пароль</button>
+        </div>
+      </div>
+    `;
+
+    const newPass = document.getElementById('newPass');
+    const bar = document.getElementById('strengthBar');
+    newPass.addEventListener('input', () => {
+      const v = newPass.value;
+      let score = 0;
+      if (v.length >= 6) score++;
+      if (v.length >= 10) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/\d/.test(v)) score++;
+      if (/[^A-Za-z0-9]/.test(v)) score++;
+      bar.style.width = (score / 5 * 100) + '%';
+      bar.style.background = score < 3 ? '#ff6b8a' : (score < 4 ? '#f5b301' : '#22d3a6');
+    });
+
+    document.getElementById('changePassBtn').addEventListener('click', () => {
+      const oldP = document.getElementById('oldPass').value;
+      const newP = document.getElementById('newPass').value;
+      const repP = document.getElementById('repeatPass').value;
+
+      if (!oldP || !newP || !repP) {
+        showToast('Заполни все поля пароля');
+        return;
+      }
+      if (oldP !== p.password) {
+        showToast('Неверный текущий пароль');
+        return;
+      }
+      if (newP.length < 6) {
+        showToast('Новый пароль минимум 6 символов');
+        return;
+      }
+      if (newP !== repP) {
+        showToast('Новые пароли не совпадают');
+        return;
+      }
+
+      p.password = newP;
+      localStorage.setItem('respawnProfile', JSON.stringify(p));
+      showToast('Пароль успешно изменён!');
+      document.getElementById('oldPass').value = '';
+      document.getElementById('newPass').value = '';
+      document.getElementById('repeatPass').value = '';
+      bar.style.width = '0%';
+    });
+  }
+</script>
+</body>
+</html>

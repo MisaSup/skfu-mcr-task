@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Анкета — Респавн</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+  <style>
+    :root {
+      --bg: #12131a; --card: #1c1e29; --ink: #eceef5; --muted: #8a90a6;
+      --accent: #7c5cff; --accent-2: #22d3a6; --line: #2a2d3d;
+      --radius: 18px; --shadow: 0 6px 18px rgba(0,0,0,.35);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", system-ui, sans-serif; background: #08090d; color: var(--ink); line-height: 1.45; }
+    .app { width: 430px; min-height: 932px; margin: 0 auto; background: var(--bg); display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    @media (max-width: 430px) { .app { width: 100%; } }
+    .header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); }
+    .logo img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; box-shadow: var(--shadow); }
+    .logo span { font-size: 19px; font-weight: 700; letter-spacing: .3px; }
+    .logo small { display: block; font-size: 10px; color: var(--muted); letter-spacing: .5px; text-transform: uppercase; }
+    .burger { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+    .burger i { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; }
+    .nav-panel { position: absolute; top: 67px; left: 0; right: 0; background: var(--card); border-bottom: 1px solid var(--line); padding: 8px 18px 16px; display: none; flex-direction: column; gap: 4px; z-index: 9; box-shadow: var(--shadow); }
+    .nav-panel.open { display: flex; }
+    .nav-panel a { text-decoration: none; color: var(--ink); padding: 11px 12px; border-radius: 12px; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+    .nav-panel a.active { background: var(--bg); color: var(--accent); font-weight: 600; }
+    .nav-panel a:hover { background: var(--bg); }
+    main { flex: 1; padding: 0 0 24px; }
+
+    .page-title { padding: 20px 18px 4px; }
+    .page-title h1 { font-size: 24px; margin: 0 0 4px; }
+    .page-title p { font-size: 13.5px; color: var(--muted); margin: 0; }
+    form { padding: 14px 18px 0; }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #c9cde0; }
+    .field label .req { color: #ff6b8a; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
+      width: 100%; padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); font-family: inherit; font-size: 15px; color: var(--ink);
+      outline: none; transition: border-color .2s, box-shadow .2s; -webkit-appearance: none; appearance: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,92,255,.2); }
+    input::placeholder, textarea::placeholder { color: #5c6178; }
+    textarea { min-height: 92px; resize: vertical; }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a90a6' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px;
+    }
+    .radio-group, .check-group { display: flex; flex-direction: column; gap: 8px; }
+    .radio-group label, .check-group label {
+      display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 400;
+      padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px;
+      background: var(--card); cursor: pointer; margin: 0;
+    }
+    .radio-group input, .check-group input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+    .form-actions { display: flex; gap: 10px; margin: 18px 0 4px; }
+    .btn { flex: 1; font-family: inherit; font-size: 15px; font-weight: 600; padding: 14px; border-radius: 13px; border: none; cursor: pointer; transition: transform .1s, opacity .2s; }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 6px 14px rgba(124,92,255,.35); }
+    .btn-ghost { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+    .hint { font-size: 11.5px; color: var(--muted); margin-top: 5px; }
+
+    .footer { background: var(--card); border-top: 1px solid var(--line); padding: 18px; margin-top: auto; }
+    .footer-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .footer-top img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; }
+    .footer-top b { font-size: 15px; }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 12px; }
+    .footer-nav a { text-decoration: none; color: var(--muted); font-size: 13px; }
+    .footer-nav a:hover { color: var(--accent); }
+    .footer-contact { font-size: 12.5px; color: var(--muted); line-height: 1.7; }
+    .footer-contact a { color: var(--accent-2); text-decoration: none; }
+    .copy { font-size: 11px; color: #5a5f75; margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(120%);
+      background: #2a2d3d; color: #fff; font-size: 13.5px; padding: 12px 20px;
+      border-radius: 999px; box-shadow: var(--shadow); transition: transform .35s ease; z-index: 99;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+<div class="app">
+
+  <header class="header">
+    <a class="logo" href="index.html">
+      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=120&h=120&fit=crop" alt="Логотип Респавн">
+      <span>Респавн<small>игровой клуб</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Меню"><i></i><i></i><i></i></button>
+  </header>
+
+  <nav class="nav-panel" id="navPanel">
+    <a href="index.html">🏠 Главная</a>
+    <a href="form.html" class="active">📝 Анкета</a>
+    <a href="profile.html">👤 Профиль</a>
+  </nav>
+
+  <main>
+    <div class="page-title">
+      <h1>Анкета геймера</h1>
+      <p>Заполни — и твой профиль появится автоматически. Поля со * обязательны.</p>
+    </div>
+
+    <form id="anketaForm" novalidate>
+
+      <div class="field">
+        <label for="name">Имя или никнейм <span class="req">*</span></label>
+        <input type="text" id="name" name="name" placeholder="Например, ShadowStrike" required>
+      </div>
+
+      <div class="field">
+        <label for="email">Email <span class="req">*</span></label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Пароль <span class="req">*</span></label>
+        <input type="password" id="password" name="password" placeholder="Минимум 6 символов" minlength="6" required>
+        <div class="hint">Для входа в личный кабинет клуба.</div>
+      </div>
+
+      <div class="field">
+        <label for="age">Возраст <span class="req">*</span></label>
+        <input type="number" id="age" name="age" placeholder="18" min="10" max="99" required>
+      </div>
+
+      <div class="field">
+        <label for="hours">Сколько часов в неделю играешь?</label>
+        <input type="number" id="hours" name="hours" placeholder="10" min="0" max="100">
+      </div>
+
+      <div class="field">
+        <label for="birthday">Дата рождения</label>
+        <input type="date" id="birthday" name="birthday">
+      </div>
+
+      <div class="field">
+        <label for="genre">Любимый жанр <span class="req">*</span></label>
+        <select id="genre" name="genre" required>
+          <option value="">— выбери жанр —</option>
+          <option value="Шутеры">Шутеры (CS2, Valorant)</option>
+          <option value="MOBA">MOBA (Dota 2, LoL)</option>
+          <option value="RPG">RPG (Ведьмак, Elden Ring)</option>
+          <option value="Инди">Инди (Stardew Valley, Hollow Knight)</option>
+          <option value="Хорроры">Хорроры</option>
+          <option value="Стратегии">Стратегии</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Уровень игры</label>
+        <div class="radio-group">
+          <label><input type="radio" name="level" value="Новичок" checked> Новичок</label>
+          <label><input type="radio" name="level" value="Любитель"> Любитель</label>
+          <label><input type="radio" name="level" value="Про"> Про / соревновательный</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="platform">Основная платформа</label>
+        <select id="platform" name="platform">
+          <option value="PC">PC</option>
+          <option value="PlayStation">PlayStation</option>
+          <option value="Xbox">Xbox</option>
+          <option value="Nintendo Switch">Nintendo Switch</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="about">Пара слов о себе / любимая игра</label>
+        <textarea id="about" name="about" placeholder="Например: играю в Dota 2 с 2015 года, обожаю кооперативы..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Согласие</label>
+        <div class="check-group">
+          <label><input type="checkbox" id="agree" name="agree" required> Согласен(на) на обработку персональных данных <span class="req">*</span></label>
+          <label><input type="checkbox" id="news" name="news"> Хочу получать новости клуба</label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary">Сохранить анкету</button>
+        <button type="reset" class="btn btn-ghost">Сбросить</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=120&h=120&fit=crop" alt="Логотип">
+      <b>Респавн</b>
+    </div>
+    <nav class="footer-nav">
+      <a href="index.html">Главная</a>
+      <a href="form.html">Анкета</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+    <div class="footer-contact">
+   
+    </div>
+    <div class="copy">© 2026 Клуб любителей компьютерных игр «Респавн». </div>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">Анкета сохранена! Переходим в профиль…</div>
+
+<script>
+  const burger = document.getElementById('burger');
+  const navPanel = document.getElementById('navPanel');
+  burger.addEventListener('click', () => navPanel.classList.toggle('open'));
+
+  const form = document.getElementById('anketaForm');
+  const toast = document.getElementById('toast');
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const data = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      password: form.password.value,
+      age: form.age.value,
+      hours: form.hours.value,
+      birthday: form.birthday.value,
+      genre: form.genre.value,
+      level: form.querySelector('input[name="level"]:checked').value,
+      platform: form.platform.value,
+      about: form.about.value.trim(),
+      agree: document.getElementById('agree').checked,
+      news: document.getElementById('news').checked
+    };
+
+    if (!data.name || !data.email || !data.password || !data.age || !data.genre || !data.agree) {
+      showToast('Заполни обязательные поля со звёздочкой');
+      return;
+    }
+    if (data.password.length < 6) {
+      showToast('Пароль должен быть минимум 6 символов');
+      return;
+    }
+
+    localStorage.setItem('respawnProfile', JSON.stringify(data));
+    showToast('Анкета сохранена! Переходим в профиль…');
+    setTimeout(() => { window.location.href = 'profile.html'; }, 900);
+  });
+
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+</script>
+</body>
+</html>
